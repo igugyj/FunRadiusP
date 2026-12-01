@@ -19,11 +19,15 @@
   - `public/friends.json` 加入 `.gitignore`
 - **关于页新增评论区**
   - `app/about/page.tsx` 在关于卡片下方渲染 `<GiscusComments />`，复用现有 Giscus 配置与 `comments.title` 翻译，`/about/` 拥有独立讨论串
+- **修复逐字动画空格丢失 & 首页新增中国大陆访问提示**
+  - `HomeHero` 和 `not-found` 的字符 `span` 增加 `whiteSpace: "pre"`，修复英/西/德/法等带空格语言动画时单词粘连；同时改用 `Array.from` 拆分，避免破坏 emoji
+  - 新增 `components/features/ChinaAccessNotice.tsx`：基于 `Intl` 时区纯本地判断中国大陆访客，在首页欢迎语下方显示一行可关闭提示，点 × 后写入 `localStorage` 永久隐藏，不发起网络请求
+  - 六个语言新增 `home.ipNotice.*` 文案
 
 ### 修改文件
 
-- 新增：`scripts/generate-friends.js`、`lib/friends-normalize.ts`、`lib/friends.ts`
-- 修改：`app/friends/page.tsx`、`components/features/FriendsPageClient.tsx`、`components/ui/FriendCard.tsx`、`app/about/page.tsx`、`package.json`、`.gitignore`、`.env.example`、`docs/.ai/best-practices/friends-guide.md`
+- 新增：`scripts/generate-friends.js`、`lib/friends-normalize.ts`、`lib/friends.ts`、`components/features/ChinaAccessNotice.tsx`
+- 修改：`app/friends/page.tsx`、`components/features/FriendsPageClient.tsx`、`components/ui/FriendCard.tsx`、`app/about/page.tsx`、`components/features/HomeHero.tsx`、`app/not-found.tsx`、`lib/i18n/translations/{zh,en,es,ja,de,fr}.json`、`package.json`、`.gitignore`、`.env.example`、`docs/.ai/best-practices/friends-guide.md`
 
 ---
 

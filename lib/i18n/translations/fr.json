@@ -107,7 +107,11 @@
     "greetingEvening": "Bonsoir, détends-toi un peu",
     "welcome": "Bienvenue sur mon blog personnel, où je documente mon apprentissage, ma vie et mes réflexions.",
     "latestArticle": "Dernier Article",
-    "latestMoment": "Dernier Moment"
+    "latestMoment": "Dernier Moment",
+    "ipNotice": {
+      "message": "Il semble que vous nous visitiez depuis la Chine continentale. Certaines ressources peuvent se charger lentement. Pour une expérience plus fluide, envisagez d'utiliser votre propre outil d'accélération réseau.",
+      "dismiss": "Fermer l'avis"
+    }
   },
   "about": {
     "title": "À propos de moi",

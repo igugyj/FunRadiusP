@@ -107,7 +107,11 @@
     "greetingEvening": "Guten Abend, entspann dich ein bisschen",
     "welcome": "Willkommen auf meinem persönlichen Blog, wo ich mein Lernen, Leben und Denken dokumentiere.",
     "latestArticle": "Neuester Artikel",
-    "latestMoment": "Neuester Moment"
+    "latestMoment": "Neuester Moment",
+    "ipNotice": {
+      "message": "Es sieht so aus, als würden Sie aus dem chinesischen Festland zugreifen. Einige Ressourcen laden möglicherweise langsam. Für ein flüssigeres Erlebnis empfiehlt sich ein eigenes Netzwerk-Beschleunigungstool.",
+      "dismiss": "Hinweis schließen"
+    }
   },
   "about": {
     "title": "Über mich",

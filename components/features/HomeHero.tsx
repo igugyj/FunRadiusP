@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import VisitorGreeting from "../widgets/VisitorGreeting";
+import ChinaAccessNotice from "./ChinaAccessNotice";
 import { useLanguage } from "@/lib/i18n";
 
 export default function HomeHero() {
@@ -35,7 +36,7 @@ export default function HomeHero() {
   useEffect(() => {
     const startAnimation = () => {
       let index = 0;
-      const chars = greeting.length;
+      const chars = Array.from(greeting).length;
       const newAnimatedChars = new Set<number>();
 
       const animate = () => {
@@ -71,11 +72,12 @@ export default function HomeHero() {
       className="flex flex-col items-center justify-center min-h-[60vh]"
     >
       <h1 className="text-4xl font-bold text-primary mb-4">
-        {greeting.split("").map((char, index) => (
+        {Array.from(greeting).map((char, index) => (
           <span
             key={index}
             className="inline-block"
             style={{
+              whiteSpace: "pre",
               animationName: animatedChars.has(index) ? "bounce" : "none",
               animationDuration: "0.6s",
               animationTimingFunction: "ease-out",
@@ -90,6 +92,7 @@ export default function HomeHero() {
       <p className="text-lg text-center mb-6 max-w-2xl">
         {t("home.welcome")}
       </p>
+      <ChinaAccessNotice />
     </div>
   );
 }

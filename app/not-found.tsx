@@ -10,7 +10,7 @@ export default function NotFound() {
 
   useEffect(() => {
     const text = t('error.notFoundTitle');
-    setChars(text.split(""));
+    setChars(Array.from(text));
   }, [language, t]);
 
   return (
@@ -30,6 +30,7 @@ export default function NotFound() {
               key={index}
               className="inline-block"
               style={{
+                whiteSpace: "pre",
                 animation: `bounce 1.5s infinite alternate`,
                 animationDelay: `${index * 0.1}s`,
                 transformOrigin: "center bottom",

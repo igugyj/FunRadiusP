@@ -95,7 +95,7 @@
   },
   "error": {
     "notFound": "Page Not Found",
-    "notFoundTitle": "Oops! The-page-went-missing.",
+    "notFoundTitle": "Oops! The page went missing.",
     "notFoundDesc": "You can choose to refresh the page or return to home.",
     "notFoundImgAlt": "404 error image",
     "backHome": "Go Home"
@@ -107,7 +107,11 @@
     "greetingEvening": "Good evening, relax a bit",
     "welcome": "Welcome to my personal blog, where I document my learning, life, and thoughts.",
     "latestArticle": "Latest Article",
-    "latestMoment": "Latest Moment"
+    "latestMoment": "Latest Moment",
+    "ipNotice": {
+      "message": "It looks like you're visiting from mainland China. Some resources may load slowly; consider using your own network acceleration tool for a smoother experience.",
+      "dismiss": "Dismiss notice"
+    }
   },
   "about": {
     "title": "About Me",

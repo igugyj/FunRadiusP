@@ -63,7 +63,7 @@ export default function ProfileCard() {
         }}
       >
         {/* Bilibili - 使用 Simple Icons 的 SiBilibili */}
-        {/* <a
+        <a
           href="https://space.bilibili.com/515553532"
           target="_blank"
           rel="noopener noreferrer"
@@ -80,7 +80,7 @@ export default function ProfileCard() {
           }}
         >
           <SiBilibili size={16} /> Bilibili
-        </a> */}
+        </a>
         {/* GitHub - 保持不变，使用 Font Awesome */}
         <a
           href="https://github.com/igugyj"

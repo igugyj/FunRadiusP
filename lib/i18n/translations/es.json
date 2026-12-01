@@ -107,7 +107,11 @@
     "greetingEvening": "Buenas noches, relájate un poco",
     "welcome": "Bienvenido a mi blog personal, donde documento mi aprendizaje, vida y pensamientos.",
     "latestArticle": "Último Artículo",
-    "latestMoment": "Último Momento"
+    "latestMoment": "Último Momento",
+    "ipNotice": {
+      "message": "Parece que nos visitas desde China continental. Algunos recursos pueden cargarse lentamente; considera usar tu propia herramienta de aceleración de red para una experiencia más fluida.",
+      "dismiss": "Cerrar aviso"
+    }
   },
   "about": {
     "title": "Sobre mí",

@@ -1,6 +1,6 @@
 {
   "name": "FunRadiusP",
-  "version": "0.1.1",
+  "version": "2026.12.01",
   "private": true,
   "scripts": {
     "prebuild": "node scripts/build-all-redirects.js && node scripts/generate-build-env.js && node scripts/generate-search-index.js && node scripts/generate-friends.js",

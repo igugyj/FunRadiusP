@@ -109,7 +109,11 @@
         "greetingEvening": "晚上好，放松一下吧",
         "welcome": "欢迎来到我的个人博客，这里记录了我的学习、生活和思考。",
         "latestArticle": "最新文章",
-        "latestMoment": "最新随笔"
+        "latestMoment": "最新随笔",
+        "ipNotice": {
+            "message": "检测到您可能位于中国大陆，部分资源加载较慢，建议自备网络加速工具访问。",
+            "dismiss": "关闭提示"
+        }
     },
     "about": {
         "title": "关于我",
