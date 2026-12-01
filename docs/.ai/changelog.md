@@ -4,6 +4,27 @@
 
 ---
 
+## [2026-12-01]
+
+### 主要变更
+
+- **友链模块改为构建快照 + SSG 首屏 + 客户端静默刷新**
+  - 新增 `scripts/generate-friends.js`：构建时从 `NEXT_PUBLIC_FRIENDS_JSON_URL` 拉取最新友链并写入 `public/friends.json`；远端失败时保留旧快照，没有旧快照则写空数组，不阻断构建
+  - 新增 `lib/friends-normalize.ts`：共享 `Friend` 类型与数据清洗（数组/单对象、链接校验、去重）
+  - 新增 `lib/friends.ts`：构建时读取 `public/friends.json`
+  - `app/friends/page.tsx` 改为服务端组件，把快照作为 `initialFriends` 传给 `FriendsPageClient`
+  - `FriendsPageClient` 首屏直接渲染快照，移除 loading/error/localStorage；挂载后静默请求远端，只有有效数据才替换，失败保持快照
+  - `FriendCard` 改用共享类型，坏链接不再导致渲染崩溃，头像改为懒加载
+  - `package.json` 的 `prebuild` / `predev` 接入快照生成，新增 `friends:sync`
+  - `public/friends.json` 加入 `.gitignore`
+
+### 修改文件
+
+- 新增：`scripts/generate-friends.js`、`lib/friends-normalize.ts`、`lib/friends.ts`
+- 修改：`app/friends/page.tsx`、`components/features/FriendsPageClient.tsx`、`components/ui/FriendCard.tsx`、`package.json`、`.gitignore`、`.env.example`、`docs/.ai/best-practices/friends-guide.md`
+
+---
+
 ## [2026-10-21]
 
 ### 主要变更

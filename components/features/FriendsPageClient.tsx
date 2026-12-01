@@ -1,134 +1,100 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
+import { normalizeFriends, type Friend } from "@/lib/friends-normalize";
 import FriendCard from "@/components/ui/FriendCard";
 import GlobalDialog from "@/components/ui/GlobalDialog";
 import PageTitle from "@/components/ui/PageTitle";
 
-interface Friend {
-  name: string;
-  link: string | string[];
-  description: string;
-  avatar: string;
+interface FriendsPageClientProps {
+  initialFriends: Friend[];
 }
 
-interface CachedData {
-  data: Friend[];
-  timestamp: number;
-}
-
-const CACHE_KEY = "pblog_friends_cache";
-const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
-const ITEMS_PER_PAGE = parseInt(
-  process.env.NEXT_PUBLIC_FRIENDS_ITEMS_PER_PAGE || "20",
+const DEFAULT_ITEMS_PER_PAGE = 24;
+const parsedItemsPerPage = Number.parseInt(
+  process.env.NEXT_PUBLIC_FRIENDS_ITEMS_PER_PAGE || "",
   10,
 );
+const ITEMS_PER_PAGE =
+  Number.isFinite(parsedItemsPerPage) && parsedItemsPerPage > 0
+    ? parsedItemsPerPage
+    : DEFAULT_ITEMS_PER_PAGE;
+const REFRESH_TIMEOUT_MS = 10000;
 
-export default function FriendsPageClient() {
+export default function FriendsPageClient({
+  initialFriends,
+}: FriendsPageClientProps) {
   const { t } = useLanguage();
-  const [friends, setFriends] = useState<Friend[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [friends, setFriends] = useState<Friend[]>(initialFriends);
   const [currentPage, setCurrentPage] = useState(1);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-
-  const loadFromCache = useCallback((): Friend[] | null => {
-    try {
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (!cached) return null;
-      const parsed: CachedData = JSON.parse(cached);
-      const now = Date.now();
-      if (now - parsed.timestamp < CACHE_DURATION) {
-        return parsed.data;
-      }
-      return null;
-    } catch {
-      return null;
-    }
-  }, []);
-
-  const saveToCache = useCallback((data: Friend[]) => {
-    try {
-      const cacheData: CachedData = {
-        data,
-        timestamp: Date.now(),
-      };
-      localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
-    } catch {
-      // Ignore cache error
-    }
-  }, []);
-
-  const fetchFriends = useCallback(async () => {
+  useEffect(() => {
     const friendsUrl = process.env.NEXT_PUBLIC_FRIENDS_JSON_URL;
     if (!friendsUrl) {
-      setError(t("friends.loadError"));
-      setLoading(false);
       return;
     }
 
-    try {
-      const response = await fetch(friendsUrl, {
-        redirect: "follow",
-      });
-      if (!response.ok) {
-        console.warn("Network response not ok for friends, treating as empty");
-        setFriends([]);
-        saveToCache([]);
-        setError(null);
-        setLoading(false);
-        return;
-      }
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      REFRESH_TIMEOUT_MS,
+    );
+    let cancelled = false;
 
-      let data;
-      const text = await response.text();
+    const refreshFriends = async () => {
+      try {
+        const response = await fetch(friendsUrl, {
+          redirect: "follow",
+          cache: "no-store",
+          signal: controller.signal,
+        });
 
-      // 处理空文件或空值的情况
-      if (
-        !text ||
-        text.trim() === "" ||
-        text.trim() === "[]" ||
-        text.trim() === "{}"
-      ) {
-        data = [];
-      } else {
-        try {
-          data = JSON.parse(text);
-        } catch (parseError) {
-          // JSON 解析失败，按空数据处理
-          console.warn(
-            "Failed to parse friends JSON, treating as empty:",
-            parseError,
-          );
-          data = [];
+        if (!response.ok) {
+          return;
         }
+
+        const text = (await response.text()).replace(/^\uFEFF/, "");
+        if (!text.trim()) {
+          return;
+        }
+
+        let payload: unknown;
+        try {
+          payload = JSON.parse(text);
+        } catch {
+          return;
+        }
+
+        const nextFriends = normalizeFriends(payload);
+        if (!nextFriends || cancelled) {
+          return;
+        }
+
+        setFriends(nextFriends);
+        setCurrentPage((page) => {
+          const totalPages = Math.max(
+            1,
+            Math.ceil(nextFriends.length / ITEMS_PER_PAGE),
+          );
+          return Math.min(page, totalPages);
+        });
+      } catch {
+        // Keep the build-time snapshot when the remote source is unavailable.
+      } finally {
+        window.clearTimeout(timeoutId);
       }
+    };
 
-      const friendsData = Array.isArray(data) ? data : [];
-      setFriends(friendsData);
-      saveToCache(friendsData);
-      setError(null);
-    } catch (error) {
-      // 所有错误都按空数据处理
-      console.warn("Error loading friends, treating as empty:", error);
-      setFriends([]);
-      saveToCache([]);
-      setError(null);
-    } finally {
-      setLoading(false);
-    }
-  }, [t, saveToCache]);
+    refreshFriends();
 
-  useEffect(() => {
-    const cachedData = loadFromCache();
-    if (cachedData) {
-      setFriends(cachedData);
-      setLoading(false);
-    }
-    fetchFriends();
-  }, [loadFromCache, fetchFriends]);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, []);
 
   const totalPages = Math.ceil(friends.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -165,39 +131,7 @@ export default function FriendsPageClient() {
         </button>
       </div>
 
-      {loading && (
-        <div className="text-center py-12">
-          <p className="text-lg" style={{ color: "var(--text)" }}>
-            {t("common.loading")}
-          </p>
-        </div>
-      )}
-
-      {error && !loading && (
-        <div className="text-center py-12">
-          <div className="card p-6">
-            <p className="text-lg" style={{ color: "var(--text)" }}>
-              {error}
-            </p>
-            <button
-              onClick={() => {
-                setLoading(true);
-                setError(null);
-                fetchFriends();
-              }}
-              className="mt-4 px-4 py-2 rounded-lg transition-all hover:opacity-80"
-              style={{
-                backgroundColor: "var(--primary)",
-                color: "white",
-              }}
-            >
-              {t("common.retry")}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {!loading && !error && friends.length === 0 && (
+      {friends.length === 0 && (
         <div className="text-center py-12">
           <div className="card p-6">
             <p className="text-lg" style={{ color: "var(--text)" }}>
@@ -207,12 +141,12 @@ export default function FriendsPageClient() {
         </div>
       )}
 
-      {!loading && !error && friends.length > 0 && (
+      {friends.length > 0 && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {paginatedFriends.map((friend, index) => (
               <div
-                key={index}
+                key={`${friend.name}-${friend.link[0]}-${friend.avatar}-${index}`}
                 className="entrance"
                 style={{ animationDelay: `${index * 20}ms` }}
               >

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FriendsPageClient from "@/components/features/FriendsPageClient";
+import { getFriends } from "@/lib/friends";
 import { generatePageMetadata } from "@/lib/i18n/metadata";
 
 export function generateMetadata(): Metadata {
@@ -11,5 +12,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function FriendsPage() {
-  return <FriendsPageClient />;
+  return <FriendsPageClient initialFriends={getFriends()} />;
 }

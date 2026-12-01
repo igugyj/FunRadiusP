@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-interface Friend {
-  name: string;
-  link: string | string[];
-  description: string;
-  avatar: string;
-}
+import type { Friend } from "@/lib/friends-normalize";
 
 interface FriendCardProps {
   friend: Friend;
@@ -15,10 +9,16 @@ interface FriendCardProps {
 
 const DEFAULT_AVATAR = "/default_head.png";
 
+function getHostname(link: string): string {
+  try {
+    return new URL(link).hostname || link;
+  } catch {
+    return link;
+  }
+}
+
 export default function FriendCard({ friend }: FriendCardProps) {
   const [avatarError, setAvatarError] = useState(false);
-
-  const links = Array.isArray(friend.link) ? friend.link : [friend.link];
 
   const avatarSrc =
     !friend.avatar || avatarError ? DEFAULT_AVATAR : friend.avatar;
@@ -33,6 +33,8 @@ export default function FriendCard({ friend }: FriendCardProps) {
           src={avatarSrc}
           alt={friend.name}
           className="w-full h-full object-cover"
+          loading="lazy"
+          decoding="async"
           onError={() => setAvatarError(true)}
         />
       </div>
@@ -43,9 +45,9 @@ export default function FriendCard({ friend }: FriendCardProps) {
         </h4>
 
         <div className="flex flex-wrap gap-1.5">
-          {links.map((link, index) => (
+          {friend.link.map((link) => (
             <a
-              key={index}
+              key={link}
               href={link}
               target="_blank"
               rel="noopener noreferrer"
@@ -55,7 +57,7 @@ export default function FriendCard({ friend }: FriendCardProps) {
                 color: "var(--text)",
               }}
             >
-              {new URL(link).hostname}
+              {getHostname(link)}
             </a>
           ))}
         </div>
