@@ -17,11 +17,13 @@
   - `FriendCard` 改用共享类型，坏链接不再导致渲染崩溃，头像改为懒加载
   - `package.json` 的 `prebuild` / `predev` 接入快照生成，新增 `friends:sync`
   - `public/friends.json` 加入 `.gitignore`
+- **关于页新增评论区**
+  - `app/about/page.tsx` 在关于卡片下方渲染 `<GiscusComments />`，复用现有 Giscus 配置与 `comments.title` 翻译，`/about/` 拥有独立讨论串
 
 ### 修改文件
 
 - 新增：`scripts/generate-friends.js`、`lib/friends-normalize.ts`、`lib/friends.ts`
-- 修改：`app/friends/page.tsx`、`components/features/FriendsPageClient.tsx`、`components/ui/FriendCard.tsx`、`package.json`、`.gitignore`、`.env.example`、`docs/.ai/best-practices/friends-guide.md`
+- 修改：`app/friends/page.tsx`、`components/features/FriendsPageClient.tsx`、`components/ui/FriendCard.tsx`、`app/about/page.tsx`、`package.json`、`.gitignore`、`.env.example`、`docs/.ai/best-practices/friends-guide.md`
 
 ---
 

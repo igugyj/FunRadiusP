@@ -8,6 +8,7 @@ import IntroductionSection from "../../components/features/IntroductionSection";
 import SkillsSection from "../../components/features/SkillsSection";
 import AcgSection from "../../components/features/AcgSection";
 import SponsorSection from "../../components/features/SponsorSection";
+import GiscusComments from "../../components/features/GiscusComments";
 
 export function generateMetadata(): Metadata {
   return generatePageMetadata({
@@ -34,6 +35,9 @@ export default function AboutPage() {
           buildTime={process.env.NEXT_PUBLIC_BUILD_TIME ?? ""}
         />
       </div>
+
+      {/* 评论区 */}
+      <GiscusComments />
     </div>
   );
 }
