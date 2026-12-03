@@ -6,6 +6,7 @@ import { SiBilibili, SiGitee } from "react-icons/si";
 import { HiSquares2X2 } from "react-icons/hi2";
 
 export default function ProfileCard() {
+  let icon_size = 20;
   return (
     <div
       style={{
@@ -60,30 +61,14 @@ export default function ProfileCard() {
           flexWrap: "wrap",
           gap: "12px 18px",
           justifyContent: "center",
+          backgroundColor: "#fef7fc",
+          borderRadius: 40,
         }}
       >
-        {/* Bilibili - 使用 Simple Icons 的 SiBilibili */}
-        <a
-          href="https://space.bilibili.com/515553532"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            textDecoration: "none",
-            fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
-            borderRadius: 40,
-            color: "#00A1D6",
-          }}
-        >
-          <SiBilibili size={16} /> Bilibili
-        </a>
         {/* GitHub - 保持不变，使用 Font Awesome */}
         <a
           href="https://github.com/igugyj"
+          title="GitHub"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -92,17 +77,17 @@ export default function ProfileCard() {
             gap: 8,
             textDecoration: "none",
             fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
+            padding: "12px 12px",
             borderRadius: 40,
             color: "#24292f",
           }}
         >
-          <FaGithub size={16} /> GitHub
+          <FaGithub size={icon_size} />
         </a>
-        {/* Firefox Add-ons */}
+        {/* Bilibili - 使用 Simple Icons 的 SiBilibili */}
         <a
-          href="https://addons.mozilla.org/zh-CN/firefox/user/19971628/"
+          href="https://space.bilibili.com/515553532"
+          title="Bilibili"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -111,17 +96,36 @@ export default function ProfileCard() {
             gap: 8,
             textDecoration: "none",
             fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
+            padding: "12px 12px",
+            borderRadius: 40,
+            color: "#00A1D6",
+          }}
+        >
+          <SiBilibili size={icon_size} />
+        </a>
+        {/* Firefox Add-ons */}
+        <a
+          href="https://addons.mozilla.org/firefox/user/19971628/"
+          title="Firefox"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            textDecoration: "none",
+            fontWeight: 500,
+            padding: "12px 12px",
             borderRadius: 40,
             color: "#FF7139",
           }}
         >
-          <FaFirefox size={16} /> Firefox
+          <FaFirefox size={icon_size} />
         </a>
         {/* GreasyFork */}
         <a
-          href="https://greasyfork.org/zh-CN/users/1617386-igugyj"
+          href="https://greasyfork.org/users/1617386/"
+          title="GreasyFork"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -130,24 +134,23 @@ export default function ProfileCard() {
             gap: 8,
             textDecoration: "none",
             fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
+            padding: "12px 12px",
             borderRadius: 40,
             color: "#670000",
           }}
         >
           <img
             src="https://greasyfork.org/vite/assets/blacklogo16-DftkYuVe.png"
-            alt="GreasyFork"
-            width={16}
-            height={16}
+            alt="Greasy Fork"
+            width={icon_size}
+            height={icon_size}
             style={{ display: "block", flexShrink: 0 }}
           />
-          GreasyFork
         </a>
         {/* Bangumi */}
         <a
           href="https://bgm.tv/user/1203969"
+          title="Bangumi"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -156,16 +159,15 @@ export default function ProfileCard() {
             gap: 8,
             textDecoration: "none",
             fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
+            padding: "12px 12px",
             borderRadius: 40,
             color: "#F091C9",
           }}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
+            width={icon_size}
+            height={icon_size}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -175,11 +177,11 @@ export default function ProfileCard() {
           >
             <path d="M5.5 17.5V6.5L12 13l6.5-6.5v11" />
           </svg>
-          Bangumi
         </a>
         {/* Steam - 保持不变，使用 Font Awesome */}
-        {/* <a
+        <a
           href="https://steamcommunity.com/profiles/76561199677607305/"
+          title="Steam"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -188,36 +190,18 @@ export default function ProfileCard() {
             gap: 8,
             textDecoration: "none",
             fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
+            padding: "12px 12px",
             borderRadius: 40,
             color: "#1b2838",
           }}
         >
-          <FaSteam size={16} /> Steam
-        </a> */}
-        {/* Gitee - 使用 Simple Icons 的 SiGitee */}
-        {/* <a
-          href="https://gitee.com/Pfolg"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            textDecoration: "none",
-            fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
-            borderRadius: 40,
-            color: "#c71d23",
-          }}
-        >
-          <SiGitee size={16} /> Gitee
-        </a> */}
+          <FaSteam size={icon_size} />
+        </a>
+
         {/* works gallery */}
         <a
           href="https://worksgallery.pages.dev/"
+          title="My Works Gallery"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -226,13 +210,31 @@ export default function ProfileCard() {
             gap: 8,
             textDecoration: "none",
             fontWeight: 500,
-            background: "#f0f4f9",
-            padding: "6px 18px",
+            padding: "12px 12px",
             borderRadius: 40,
             color: "#2d6a4f",
           }}
         >
-          <HiSquares2X2 size={16} /> Gallery
+          <HiSquares2X2 size={icon_size} />
+        </a>
+        {/* Gitee - 使用 Simple Icons 的 SiGitee */}
+        <a
+          href="https://gitee.com/Pfolg"
+          title="Gitee"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            textDecoration: "none",
+            fontWeight: 500,
+            padding: "12px 12px",
+            borderRadius: 40,
+            color: "#c71d23",
+          }}
+        >
+          <SiGitee size={icon_size} />
         </a>
       </div>
     </div>
