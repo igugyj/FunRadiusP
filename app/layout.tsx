@@ -14,9 +14,14 @@ import { ImageViewerProvider } from "../components/ui/ImageViewer";
 import { LanguageProvider } from "../lib/i18n";
 import { getRootMetadata } from "../lib/i18n/metadata";
 import Script from "next/script";
+import { buildThemeInitScript } from "../lib/theme-color";
 
 const defaultLang = process.env.NEXT_PUBLIC_DEFAULT_LANGUAGE || "zh";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com";
+// 首屏绘制前同步恢复深色模式与自定义主色，避免默认粉色闪烁
+const themeInitScript = buildThemeInitScript(
+  process.env.NEXT_PUBLIC_DEFAULT_PRIMARY_COLOR
+);
 // Umami 统计脚本：Website ID 未配置时整个脚本不注入（与浏览量模块同一开关）
 const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim();
 // 数据上报端点：配置了 Worker 代理就走自己的域名（绕开跟踪保护对 gateway.umami.is 的拦截）
@@ -76,7 +81,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang={defaultLang === "en" ? "en" : defaultLang}>
+    <html lang={defaultLang === "en" ? "en" : defaultLang} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         {/* umami */}
         {umamiWebsiteId && (

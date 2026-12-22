@@ -22,7 +22,8 @@
     "customColor": "Couleur de thème personnalisée",
     "red": "Rouge (R)",
     "green": "Vert (V)",
-    "blue": "Bleu (B)"
+    "blue": "Bleu (B)",
+    "resetDefault": "Réinitialiser la couleur par défaut"
   },
   "language": {
     "switch": "Changer de langue"

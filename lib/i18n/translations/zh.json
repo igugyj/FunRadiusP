@@ -24,7 +24,8 @@
         "customColor": "自定义主题颜色",
         "red": "红色 (R)",
         "green": "绿色 (G)",
-        "blue": "蓝色 (B)"
+        "blue": "蓝色 (B)",
+        "resetDefault": "恢复默认颜色"
     },
     "language": {
         "switch": "切换语言"

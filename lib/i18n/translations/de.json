@@ -22,7 +22,8 @@
     "customColor": "Benutzerdefinierte Thema-Farbe",
     "red": "Rot (R)",
     "green": "Grün (G)",
-    "blue": "Blau (B)"
+    "blue": "Blau (B)",
+    "resetDefault": "Standardfarbe wiederherstellen"
   },
   "language": {
     "switch": "Sprache wechseln"

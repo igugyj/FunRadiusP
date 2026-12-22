@@ -22,7 +22,8 @@
     "customColor": "Custom Theme Color",
     "red": "Red (R)",
     "green": "Green (G)",
-    "blue": "Blue (B)"
+    "blue": "Blue (B)",
+    "resetDefault": "Reset to Default Color"
   },
   "language": {
     "switch": "Switch Language"

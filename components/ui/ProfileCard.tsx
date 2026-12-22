@@ -61,7 +61,7 @@ export default function ProfileCard() {
           flexWrap: "wrap",
           gap: "12px 18px",
           justifyContent: "center",
-          backgroundColor: "#eaf6f2",
+          backgroundColor: "var(--light-gradient-mid)",
           borderRadius: 40,
         }}
       >

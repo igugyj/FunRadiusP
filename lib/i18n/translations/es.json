@@ -22,7 +22,8 @@
     "customColor": "Color de tema personalizado",
     "red": "Rojo (R)",
     "green": "Verde (G)",
-    "blue": "Azul (A)"
+    "blue": "Azul (A)",
+    "resetDefault": "Restablecer color predeterminado"
   },
   "language": {
     "switch": "Cambiar idioma"

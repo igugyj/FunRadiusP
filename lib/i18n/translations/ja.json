@@ -22,7 +22,8 @@
     "customColor": "カスタムテーマカラー",
     "red": "赤 (R)",
     "green": "緑 (G)",
-    "blue": "青 (B)"
+    "blue": "青 (B)",
+    "resetDefault": "デフォルト色に戻す"
   },
   "language": {
     "switch": "言語を切り替え"

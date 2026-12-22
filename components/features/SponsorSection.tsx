@@ -66,7 +66,7 @@ export default function SponsorSection() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://static.afdiancdn.com/static/img/logo/logo.png"
+            src="https://static1.afdiancdn.com/static/img/logo/logo.png"
             alt="爱发电"
             width={20}
             height={20}
