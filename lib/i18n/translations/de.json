@@ -31,7 +31,10 @@
   "pagination": {
     "prev": "Zurück",
     "next": "Weiter",
-    "page": "Seite {current} von {total}"
+    "page": "Seite {current} von {total}",
+    "jumpToPage": "Zur Seite springen",
+    "jump": "Los",
+    "invalidPage": "Bitte eine Seite zwischen 1 und {total} eingeben"
   },
   "common": {
     "backToTop": "Nach oben",

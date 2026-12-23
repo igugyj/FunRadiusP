@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import type { MouseEvent } from "react";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n";
+import { cameFromMomentsList } from "@/lib/navigation-history";
 import GiscusComments from "@/components/features/GiscusComments";
 import SafeImage from "@/components/ui/SafeImage";
 import MarkdownContent from "@/components/ui/MarkdownContent";
@@ -26,6 +29,26 @@ export default function MomentsDetailPageClient({
   isAutoHideEnabled,
 }: MomentsDetailPageClientProps) {
   const { t } = useLanguage();
+  const router = useRouter();
+
+  // 从本站随笔列表页点进来时后退一页（保留页码和滚动位置），否则按默认链接进入随笔页
+  const handleBackToMoments = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    if (cameFromMomentsList()) {
+      event.preventDefault();
+      router.back();
+    }
+  };
 
   // 确定图片布局
   let photoGridClass = "";
@@ -55,6 +78,7 @@ export default function MomentsDetailPageClient({
     >
       <Link
         href="/moments"
+        onClick={handleBackToMoments}
         className="inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity"
         style={{ color: "var(--primary)" }}
       >

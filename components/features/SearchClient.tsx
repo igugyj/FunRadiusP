@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n";
+import Pagination from "@/components/ui/Pagination";
 
 const ITEMS_PER_PAGE = 20;
 const SNIPPET_RADIUS = 60;
@@ -172,35 +173,11 @@ export default function SearchClient() {
             ))}
           </div>
 
-          {totalPages > 1 && (
-            <div className="flex justify-center items-center gap-4 mt-8">
-              <button
-                disabled={page <= 1}
-                onClick={() => setPage(page - 1)}
-                className="px-4 py-2 rounded-lg text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80"
-                style={{
-                  backgroundColor: "var(--secondary)",
-                  color: "var(--text)",
-                }}
-              >
-                {t("pagination.prev")}
-              </button>
-              <span className="text-sm" style={{ color: "var(--text)" }}>
-                {t("pagination.page", { current: page, total: totalPages })}
-              </span>
-              <button
-                disabled={page >= totalPages}
-                onClick={() => setPage(page + 1)}
-                className="px-4 py-2 rounded-lg text-sm transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80"
-                style={{
-                  backgroundColor: "var(--secondary)",
-                  color: "var(--text)",
-                }}
-              >
-                {t("pagination.next")}
-              </button>
-            </div>
-          )}
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={setPage}
+          />
         </>
       )}
     </div>

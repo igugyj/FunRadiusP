@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { normalizeFriends, type Friend } from "@/lib/friends-normalize";
 import FriendCard from "@/components/ui/FriendCard";
+import Pagination from "@/components/ui/Pagination";
 import GlobalDialog from "@/components/ui/GlobalDialog";
 import PageTitle from "@/components/ui/PageTitle";
 
@@ -101,18 +102,9 @@ export default function FriendsPageClient({
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const paginatedFriends = friends.slice(startIndex, endIndex);
 
-  const handlePrevPage = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  const handleNextPage = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -155,41 +147,11 @@ export default function FriendsPageClient({
             ))}
           </div>
 
-          {totalPages > 1 && (
-            <div className="flex justify-center gap-4">
-              <button
-                onClick={handlePrevPage}
-                disabled={currentPage === 1}
-                className="px-4 py-2 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
-                style={{
-                  backgroundColor: "var(--secondary)",
-                  color: "var(--text)",
-                }}
-              >
-                {t("friends.paginationPrev")}
-              </button>
-              <span
-                className="px-4 py-2 flex items-center"
-                style={{ color: "var(--text)" }}
-              >
-                {t("pagination.page", {
-                  current: currentPage,
-                  total: totalPages,
-                })}
-              </span>
-              <button
-                onClick={handleNextPage}
-                disabled={currentPage === totalPages}
-                className="px-4 py-2 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-80"
-                style={{
-                  backgroundColor: "var(--secondary)",
-                  color: "var(--text)",
-                }}
-              >
-                {t("friends.paginationNext")}
-              </button>
-            </div>
-          )}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
         </>
       )}
 

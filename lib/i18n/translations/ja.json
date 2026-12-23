@@ -31,7 +31,10 @@
   "pagination": {
     "prev": "前へ",
     "next": "次へ",
-    "page": "{total}ページ中 {current}ページ"
+    "page": "{total}ページ中 {current}ページ",
+    "jumpToPage": "ページへ移動",
+    "jump": "移動",
+    "invalidPage": "1 から {total} の間のページ番号を入力してください"
   },
   "common": {
     "backToTop": "トップへ戻る",

@@ -6,6 +6,7 @@ import Footer from "../components/layout/Footer";
 import BackToTop from "../components/ui/BackToTop";
 import LazyWidgets from "../components/widgets/LazyWidgets";
 import AnchorHandler from "../components/ui/AnchorHandler";
+import NavigationTracker from "../components/ui/NavigationTracker";
 import CodeBlockCopy from "../components/ui/CodeBlockCopy";
 import StructuredData from "../components/ui/StructuredData";
 import OpacityHandler from "../components/ui/OpacityHandler";
@@ -111,6 +112,7 @@ export default function RootLayout({
             <Footer />
             <BackToTop />
             <AnchorHandler />
+            <NavigationTracker />
             <CodeBlockCopy />
           </ImageViewerProvider>
         </LanguageProvider>
