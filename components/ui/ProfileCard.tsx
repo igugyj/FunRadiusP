@@ -2,7 +2,7 @@
 // components/ProfileCard.tsx
 import { FaGithub, FaSteam, FaFirefox } from "react-icons/fa";
 // 从 react-icons/si (Simple Icons) 导入品牌图标
-import { SiBilibili, SiGitee } from "react-icons/si";
+import { SiBilibili, SiGitee, SiNeteasecloudmusic } from "react-icons/si";
 import { HiSquares2X2 } from "react-icons/hi2";
 
 export default function ProfileCard() {
@@ -102,6 +102,25 @@ export default function ProfileCard() {
           }}
         >
           <SiBilibili size={icon_size} />
+        </a>
+        {/* 网易云音乐 - 使用 Simple Icons 的 SiNeteasecloudmusic */}
+        <a
+          href="https://music.163.com/#/user/home?id=3269302830"
+          title="Netease Cloud Music"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            textDecoration: "none",
+            fontWeight: 500,
+            padding: "12px 12px",
+            borderRadius: 40,
+            color: "#C20C0C",
+          }}
+        >
+          <SiNeteasecloudmusic size={icon_size} />
         </a>
         {/* Firefox Add-ons */}
         <a
