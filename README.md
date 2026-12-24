@@ -82,6 +82,7 @@ npm run dev
 | `NEXT_PUBLIC_UMAMI_API_KEY`         | Umami 只读 API Key（可选，优先于 Share ID）                                    |
 | `NEXT_PUBLIC_UMAMI_PROXY_URL`       | Umami Worker 地址（可选：查询走代理 + 上报转发，见 `scripts/umami/worker.js`） |
 | `INDEXNOW_KEY`                      | IndexNow API Key（可选）                                                       |
+| `RSS_MAX_ITEMS`                     | RSS 最多输出的文章条数（默认 10）                                               |
 
 完整配置项见 [`.env.example`](.env.example)。
 

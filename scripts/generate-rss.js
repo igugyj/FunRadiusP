@@ -9,6 +9,11 @@ require("dotenv").config();
 const postsDirectory = path.join(process.cwd(), "content", "posts");
 const outputDirectory = path.join(process.cwd(), "output");
 
+function getMaxItems() {
+  const parsed = Number.parseInt(process.env.RSS_MAX_ITEMS || "", 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 10;
+}
+
 function normalizeUrl(url) {
   url = url.replace(/([^:])(\/+)/g, "$1/");
   return url.replace(/\/+$/, "");
@@ -96,7 +101,7 @@ function getPosts() {
 }
 
 function generateRSS() {
-  const posts = getPosts();
+  const posts = getPosts().slice(0, getMaxItems());
 
   const feed = new RSS({
     title: siteName,

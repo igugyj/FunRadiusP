@@ -4,6 +4,22 @@
 
 ---
 
+## [2026-12-24]
+
+### 主要变更
+
+- **RSS 输出篇数改为环境变量控制（默认最近 10 篇）**
+  - `scripts/generate-rss.js` 与 `scripts/generate-rss-dev.js` 新增 `getMaxItems()`：读取 `RSS_MAX_ITEMS`，未设置、非数字或 ≤0 时回退 10
+  - 保留按发布时间倒序与摘要描述输出，仅对文章列表取前 N 篇
+  - `.env.example` 新增 RSS 输出配置段，README 环境变量表补充 `RSS_MAX_ITEMS`
+  - 本地 `.env` 已设置 `RSS_MAX_ITEMS=10`；Cloudflare Pages 需在项目环境变量中配置同名变量（未配置时默认 10）
+
+### 修改文件
+
+- 修改：`scripts/generate-rss.js`、`scripts/generate-rss-dev.js`、`.env.example`、`.env`（本地，不提交）、`README.md`
+
+---
+
 ## [2026-12-01]
 
 ### 主要变更
