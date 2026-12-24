@@ -7,7 +7,7 @@ interface FriendCardProps {
   friend: Friend;
 }
 
-const DEFAULT_AVATAR = "/default_head.png";
+const DEFAULT_AVATAR = "/default_header.png";
 
 function getHostname(link: string): string {
   try {
