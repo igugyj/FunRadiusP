@@ -14,7 +14,11 @@
     "projects": "プロジェクト",
     "demos": "デモ",
     "information": "情報",
-    "search": "検索"
+    "search": "検索",
+    "rss": "RSS",
+    "rssPosts": "記事 RSS",
+    "rssMoments": "瞬間 RSS",
+    "rssAll": "すべての RSS"
   },
   "theme": {
     "toggleLight": "ライトテーマに切り替え",

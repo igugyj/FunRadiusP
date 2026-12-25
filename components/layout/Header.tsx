@@ -10,13 +10,28 @@ import SearchTrigger from "./SearchTrigger";
 import { useLanguage } from "@/lib/i18n";
 import { detectIsMobile } from "@/lib/device-detector";
 
+type MenuLink = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
+type MoreMenuItem =
+  | MenuLink
+  | {
+      label: string;
+      children: MenuLink[];
+    };
+
 export default function Header() {
   const { t } = useLanguage();
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
+  const [isRssMenuOpen, setIsRssMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(
     process.env.NEXT_PUBLIC_HEADER_AUTO_HIDE_ENABLED === "false",
   );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileRssMenuOpen, setIsMobileRssMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
@@ -82,6 +97,7 @@ export default function Header() {
         !moreMenuRef.current.contains(e.target as Node)
       ) {
         setIsMoreMenuOpen(false);
+        setIsRssMenuOpen(false);
       }
       // 只在桌面端才隐藏导航栏
       if (
@@ -157,7 +173,25 @@ export default function Header() {
     };
   }, [isAutoHideEnabled, isMoreMenuOpen, isMobileMenuOpen, isMobile]);
 
-  const moreMenuItems = [
+  const rssMenuItems: MenuLink[] = [
+    {
+      href: "/rss/posts.xml",
+      label: t("navigation.rssPosts"),
+      external: true,
+    },
+    {
+      href: "/rss/moments.xml",
+      label: t("navigation.rssMoments"),
+      external: true,
+    },
+    {
+      href: "/rss/all.xml",
+      label: t("navigation.rssAll"),
+      external: true,
+    },
+  ];
+
+  const moreMenuItems: MoreMenuItem[] = [
     { href: "/friends", label: t("navigation.friends") },
     { href: "/docs", label: t("navigation.docs") },
     { href: "/moments", label: t("navigation.moments") },
@@ -168,7 +202,7 @@ export default function Header() {
     { href: "https://worksgallery.pages.dev", label: t("navigation.projects"), external: true },
     { href: "/demos", label: t("navigation.demos") },
     { href: "/information", label: t("navigation.information") },
-    { href: "/rss.xml", label: t("navigation.rss"), external: true },
+    { label: t("navigation.rss"), children: rssMenuItems },
   ];
 
   const allMenuItems = [
@@ -236,7 +270,11 @@ export default function Header() {
             <div className="relative" ref={moreMenuRef}>
               <button
                 className="flex items-center gap-2 px-3 py-1.5 rounded-md transition-all duration-150 hover:bg-primary/10"
-                onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
+                onClick={() => {
+                  const nextOpen = !isMoreMenuOpen;
+                  setIsMoreMenuOpen(nextOpen);
+                  if (!nextOpen) setIsRssMenuOpen(false);
+                }}
                 style={{ color: "var(--text)" }}
               >
                 <span>{t("navigation.more")}</span>
@@ -259,15 +297,75 @@ export default function Header() {
               {/* 更多菜单下拉内容 */}
               {isMoreMenuOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-48 rounded-lg shadow-lg z-50 overflow-hidden"
+                  className="absolute right-0 mt-2 w-52 rounded-lg shadow-lg z-50"
                   style={{
                     backgroundColor: "var(--background)",
                     border: "1px solid var(--secondary)",
                   }}
                 >
                   <div className="py-2">
-                    {moreMenuItems.map((item) =>
-                      item.external ? (
+                    {moreMenuItems.map((item) => {
+                      if ("children" in item) {
+                        return (
+                          <div key={item.label} className="relative">
+                            <button
+                              type="button"
+                              aria-expanded={isRssMenuOpen}
+                              className="flex w-full items-center justify-between px-4 py-2.5 text-left transition-all duration-150 hover:bg-primary/5 hover:text-primary"
+                              onClick={() => setIsRssMenuOpen(!isRssMenuOpen)}
+                              style={{ color: "var(--text)" }}
+                            >
+                              <span>{item.label}</span>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="14"
+                                height="14"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <polyline points="9 18 15 12 9 6" />
+                              </svg>
+                            </button>
+                            {isRssMenuOpen && (
+                              <div
+                                className="absolute bottom-0 left-full z-50 ml-2 w-44 rounded-lg py-2 shadow-lg"
+                                style={{
+                                  backgroundColor: "var(--background)",
+                                  border: "1px solid var(--secondary)",
+                                }}
+                              >
+                                {item.children.map((child) => (
+                                  <a
+                                    key={child.href}
+                                    href={child.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block whitespace-nowrap px-4 py-2.5 text-sm transition-all duration-150 hover:bg-primary/5 hover:text-primary"
+                                    onClick={() => {
+                                      setIsRssMenuOpen(false);
+                                      setIsMoreMenuOpen(false);
+                                    }}
+                                    style={{ color: "var(--text)" }}
+                                  >
+                                    {child.label}
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="inline-block ml-1 -mt-0.5">
+                                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                      <polyline points="15 3 21 3 21 9"/>
+                                      <line x1="10" y1="14" x2="21" y2="3"/>
+                                    </svg>
+                                  </a>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      }
+
+                      return item.external ? (
                         <a
                           key={item.href}
                           href={item.href}
@@ -298,8 +396,8 @@ export default function Header() {
                         >
                           {item.label}
                         </Link>
-                      ),
-                    )}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -323,7 +421,9 @@ export default function Header() {
             className="md:hidden transition-colors"
             onClick={() => {
               showHeader();
-              setIsMobileMenuOpen(!isMobileMenuOpen);
+              const nextOpen = !isMobileMenuOpen;
+              setIsMobileMenuOpen(nextOpen);
+              if (!nextOpen) setIsMobileRssMenuOpen(false);
             }}
             style={{ color: "var(--text)" }}
           >
@@ -363,15 +463,74 @@ export default function Header() {
           }}
         >
           <div className="container mx-auto px-4 py-4 flex flex-col space-y-2">
-            {allMenuItems.map((item) =>
-              (item as any).external ? (
+            {allMenuItems.map((item) => {
+              if ("children" in item) {
+                return (
+                  <div key={item.label}>
+                    <button
+                      type="button"
+                      aria-expanded={isMobileRssMenuOpen}
+                      className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left transition-all duration-150 hover:bg-primary/5 hover:text-primary"
+                      onClick={() => setIsMobileRssMenuOpen(!isMobileRssMenuOpen)}
+                      style={{ color: "var(--text)" }}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className={`h-4 w-4 transition-transform duration-200 ${isMobileRssMenuOpen ? "rotate-90" : ""}`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                    {isMobileRssMenuOpen && (
+                      <div
+                        className="ml-4 mt-1 flex flex-col space-y-1 border-l pl-2"
+                        style={{ borderColor: "var(--secondary)" }}
+                      >
+                        {item.children.map((child) => (
+                          <a
+                            key={child.href}
+                            href={child.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-md px-2 py-1.5 text-sm transition-all duration-150 hover:bg-primary/5 hover:text-primary"
+                            onClick={() => {
+                              setIsMobileRssMenuOpen(false);
+                              setIsMobileMenuOpen(false);
+                            }}
+                            style={{ color: "var(--text)" }}
+                          >
+                            {child.label}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="inline-block ml-1 -mt-0.5">
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                              <polyline points="15 3 21 3 21 9"/>
+                              <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return item.external ? (
                 <a
                   key={item.href}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-1.5 px-2 rounded-md transition-all duration-150 hover:text-primary"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileRssMenuOpen(false);
+                  }}
                   style={{ color: "var(--text)" }}
                 >
                   {item.label}
@@ -388,13 +547,16 @@ export default function Header() {
                   className={`py-1.5 px-2 rounded-md transition-all duration-150 ${
                     isActive(item.href) ? "bg-primary/10" : "hover:text-primary"
                   }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileRssMenuOpen(false);
+                  }}
                   style={{ color: "var(--text)" }}
                 >
                   {item.label}
                 </Link>
-              ),
-            )}
+              );
+            })}
           </div>
         </div>
       )}

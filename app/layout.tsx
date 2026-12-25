@@ -18,7 +18,6 @@ import Script from "next/script";
 import { buildThemeInitScript } from "../lib/theme-color";
 
 const defaultLang = process.env.NEXT_PUBLIC_DEFAULT_LANGUAGE || "zh";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com";
 // 首屏绘制前同步恢复深色模式与自定义主色，避免默认粉色闪烁
 const themeInitScript = buildThemeInitScript(
   process.env.NEXT_PUBLIC_DEFAULT_PRIMARY_COLOR
@@ -31,50 +30,6 @@ const umamiHostUrl =
   "https://gateway.umami.is";
 
 export const metadata: Metadata = getRootMetadata();
-
-export const links = [
-  {
-    rel: "alternate",
-    type: "application/rss+xml",
-    title: "RSS Feed",
-    href: "/rss.xml",
-  },
-  {
-    rel: "alternate",
-    hrefLang: "zh",
-    href: siteUrl,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "en",
-    href: siteUrl,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "es",
-    href: siteUrl,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "ja",
-    href: siteUrl,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "de",
-    href: siteUrl,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "fr",
-    href: siteUrl,
-  },
-  {
-    rel: "alternate",
-    hrefLang: "x-default",
-    href: siteUrl,
-  },
-];
 
 export default function RootLayout({
   children,

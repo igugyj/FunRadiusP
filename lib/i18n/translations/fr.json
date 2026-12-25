@@ -14,7 +14,11 @@
     "projects": "Projets",
     "demos": "Démos",
     "information": "Informations",
-    "search": "Recherche"
+    "search": "Recherche",
+    "rss": "RSS",
+    "rssPosts": "RSS des articles",
+    "rssMoments": "RSS des moments",
+    "rssAll": "RSS global"
   },
   "theme": {
     "toggleLight": "Passer au thème clair",

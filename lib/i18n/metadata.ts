@@ -22,6 +22,25 @@ export function formatTranslation(key: string, params: Record<string, string | n
   return formatString(value, params);
 }
 
+function getRssAlternateTypes() {
+  return {
+    "application/rss+xml": [
+      {
+        url: `${siteUrl}/rss/posts.xml`,
+        title: formatTranslation("navigation.rssPosts"),
+      },
+      {
+        url: `${siteUrl}/rss/moments.xml`,
+        title: formatTranslation("navigation.rssMoments"),
+      },
+      {
+        url: `${siteUrl}/rss/all.xml`,
+        title: formatTranslation("navigation.rssAll"),
+      },
+    ],
+  };
+}
+
 export function buildMetadata(path: string, title: string, description: string, ogType: "website" | "article" = "website"): Metadata {
   const fullUrl = `${siteUrl}${withSlash(path)}`;
   const alternates: Record<string, string> = {};
@@ -36,6 +55,7 @@ export function buildMetadata(path: string, title: string, description: string, 
     alternates: {
       canonical: fullUrl,
       languages: alternates,
+      types: getRssAlternateTypes(),
     },
     openGraph: {
       type: ogType,
@@ -135,6 +155,7 @@ export function getRootMetadata(): Metadata {
     alternates: {
       canonical: siteUrl,
       languages: alternates,
+      types: getRssAlternateTypes(),
     },
     formatDetection: {
       email: false,

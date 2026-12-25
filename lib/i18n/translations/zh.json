@@ -16,7 +16,11 @@
     "information": "信息",
 
         
-    "search": "搜索"
+    "search": "搜索",
+    "rss": "RSS",
+    "rssPosts": "文章 RSS",
+    "rssMoments": "动态 RSS",
+    "rssAll": "全部 RSS"
 },
     "theme": {
         "toggleLight": "切换到亮色主题",

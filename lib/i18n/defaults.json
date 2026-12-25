@@ -11,6 +11,9 @@
     "fr": "Français"
   },
   "navigation": {
-    "rss": "RSS"
+    "rss": "RSS",
+    "rssPosts": "文章 RSS",
+    "rssMoments": "动态 RSS",
+    "rssAll": "全部 RSS"
   }
 }

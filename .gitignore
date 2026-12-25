@@ -142,7 +142,7 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
-public/rss.xml
+public/rss/
 public/robots.txt
 public/BingSiteAuth.xml
 public/*.txt
