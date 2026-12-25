@@ -248,7 +248,7 @@ function generateRSSFeeds({ outputDirectory, projectRoot = process.cwd() }) {
     const url = `${siteUrl}/moments/${moment.id}`;
     const title = `动态 · ${moment.timeLabel}`;
     const description = moment.plainText
-      ? truncateText(moment.plainText, 10)
+      ? truncateText(moment.plainText, 60)
       : title;
 
     return {
