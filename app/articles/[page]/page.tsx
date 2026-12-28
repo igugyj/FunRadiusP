@@ -4,7 +4,7 @@ import { paginate, formatDate } from "../../../lib/utils";
 import ArticlesPageClient from "../../../components/features/ArticlesPageClient";
 import { getArticlesPageMetadata } from "../../../lib/i18n/metadata";
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 8;
 
 interface ArticlesPageProps {
   params: Promise<{ page: string }>;

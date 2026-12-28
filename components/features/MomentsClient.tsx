@@ -1,21 +1,11 @@
 "use client";
 
-import React, { type MouseEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n";
 import Pagination from "@/components/ui/Pagination";
-import SafeImage from "@/components/ui/SafeImage";
-
-interface MomentWithHtml {
-  id: string;
-  time: string;
-  htmlContent: string;
-  photos?: string[];
-}
+import MomentCard, { type MomentCardData } from "@/components/features/MomentCard";
 
 interface MomentsClientProps {
-  initialMomentsWithHtml: MomentWithHtml[];
+  initialMomentsWithHtml: MomentCardData[];
   totalPages: number;
 }
 
@@ -24,30 +14,10 @@ export default function MomentsClient({
   totalPages,
 }: MomentsClientProps) {
   const { t } = useLanguage();
-  const router = useRouter();
   const currentPage = 1;
 
   const isAutoHideEnabled =
     process.env.NEXT_PUBLIC_HEADER_AUTO_HIDE_ENABLED !== "false";
-
-  // The old outer <Link> wrapped rendered Markdown, which created invalid
-  // nested <a> elements whenever a moment contained a link or repo card.
-  const handleCardClick = (event: MouseEvent<HTMLDivElement>, id: string) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return;
-    }
-    const target = event.target as HTMLElement | null;
-    if (target?.closest("a, button, input, select, textarea, label")) return;
-    if (window.getSelection()?.toString()) return;
-    router.push(`/moments/${id}`);
-  };
 
   return (
     <div
@@ -65,97 +35,9 @@ export default function MomentsClient({
       </h1>
 
       <div className="space-y-8">
-        {initialMomentsWithHtml.map((moment) => {
-          if (!moment) return null;
-          const hasPhotos = moment.photos && moment.photos.length > 0;
-          const previewPhotos =
-            hasPhotos && moment.photos ? moment.photos.slice(0, 6) : [];
-
-          // 确定图片布局
-          let photoGridClass = "";
-          if (previewPhotos.length === 1) {
-            photoGridClass = "grid-cols-1";
-          } else if (previewPhotos.length === 2) {
-            photoGridClass = "grid-cols-2";
-          } else if (previewPhotos.length <= 4) {
-            photoGridClass = "grid-cols-2";
-          } else {
-            photoGridClass = "grid-cols-3";
-          }
-
-          // 确定图片高度
-          let photoHeightClass = "";
-          if (previewPhotos.length === 1) {
-            photoHeightClass = "h-64"; // 单张照片更高一些
-          } else {
-            photoHeightClass = "h-40"; // 多张照片稍矮一些
-          }
-
-          return (
-            <div
-              key={moment.id}
-              className="card cursor-pointer"
-              onClick={(event) => handleCardClick(event, moment.id)}
-            >
-              <Link href={`/moments/${moment.id}`} className="block">
-                <div
-                  className="flex items-center text-sm mb-4"
-                  style={{ color: "var(--text)", opacity: 0.7 }}
-                >
-                  <span>{moment.time}</span>
-                </div>
-              </Link>
-
-              {/* 所有摘要统一折叠，含 GitHub 卡片的条目也保持相同的收起状态 */}
-              <div className="relative">
-                <div
-                  className="prose max-w-none mb-4 post-content overflow-hidden"
-                  style={{ maxHeight: "150px" }}
-                  dangerouslySetInnerHTML={{ __html: moment.htmlContent }}
-                />
-                {/* 渐变遮罩 + 更多提示 */}
-                <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[var(--background)] to-transparent flex items-end justify-end pr-4 pb-2">
-                  <span
-                    className="text-sm font-medium"
-                    style={{ color: "var(--primary)" }}
-                  >
-                    {t("momentsPage.readMore")}
-                  </span>
-                </div>
-              </div>
-
-              {hasPhotos && previewPhotos.length > 0 && (
-                <div className={`grid gap-2 mb-4 ${photoGridClass}`}>
-                  {previewPhotos.map((photo: string, index: number) => (
-                    <div
-                      key={index}
-                      className="rounded-lg overflow-hidden"
-                      style={{ backgroundColor: "var(--secondary)" }}
-                    >
-                      <SafeImage
-                        src={photo}
-                        alt={t("momentsPage.photoAlt", { index: index + 1 })}
-                        className={`w-full ${photoHeightClass} object-cover transition-transform duration-300 hover:scale-105`}
-                        loading="lazy"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {hasPhotos && moment.photos && moment.photos.length > 6 && (
-                <div
-                  className="text-sm"
-                  style={{ color: "var(--text)", opacity: 0.6 }}
-                >
-                  {t("momentsPage.morePhotos", {
-                    count: moment.photos.length - 6,
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {initialMomentsWithHtml.map((moment) =>
+          moment ? <MomentCard key={moment.id} moment={moment} /> : null,
+        )}
       </div>
 
       <Pagination

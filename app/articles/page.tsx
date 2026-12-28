@@ -8,7 +8,7 @@ import StructuredData from "../../components/ui/StructuredData";
 import PageTitle from "../../components/ui/PageTitle";
 import { generatePageMetadata } from "../../lib/i18n/metadata";
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 8;
 
 export function generateMetadata(): Metadata {
   return generatePageMetadata({

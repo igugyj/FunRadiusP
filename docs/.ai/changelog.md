@@ -33,10 +33,15 @@
   - 6 个语言文件新增 `posts.relatedPosts` 文案
   - `lib/utils.ts`：`formatDate()` 统一输出 `YYYY-MM-DD`，`formatMomentTime()` 统一输出 `YYYY-MM-DD HH:mm`，避免文章与随笔日期随界面语言切换而变化
 
+- **工程整理**
+  - 新增 `components/features/MomentCard.tsx`：抽取随笔列表共享卡片，统一摘要折叠、渐变遮罩、图片预览与点击交互
+  - `components/features/MomentsClient.tsx` 与 `MomentsPageWithPaginationClient.tsx` 改为复用 `MomentCard`，消除重复渲染逻辑
+  - `package.json` / `package-lock.json`：将 `@types/react`、`@types/react-dom` 对齐到 React 19
+
 ### 修改文件
 
-- 新增：`lib/markdown/rehype-github-alert.ts`、`lib/markdown/rehype-github-repo-card.ts`、`lib/repo-card/repo-metadata.ts`、`lib/repo-card/repo-card-shared.ts`、`components/features/GithubRepoCardRefresh.tsx`、`lib/related.ts`、`components/features/RelatedPosts.tsx`
-- 修改：`lib/markdown.ts`、`lib/posts.ts`、`lib/utils.ts`、`app/layout.tsx`、`app/globals.css`、`app/posts/[slug]/page.tsx`、`components/features/PostPageClient.tsx`、`components/features/MomentsClient.tsx`、`components/features/MomentsPageWithPaginationClient.tsx`、`lib/i18n/translations/{zh,en,es,ja,de,fr}.json`、`.env.example`、`README.md`、`docs/.ai/config/markdown.md`、`docs/.ai/config/markdown-engine.md`、`docs/.ai/modules/posts.md`、`docs/.ai/modules/components.md`、`docs/.ai/changelog.md`
+- 新增：`lib/markdown/rehype-github-alert.ts`、`lib/markdown/rehype-github-repo-card.ts`、`lib/repo-card/repo-metadata.ts`、`lib/repo-card/repo-card-shared.ts`、`components/features/GithubRepoCardRefresh.tsx`、`components/features/MomentCard.tsx`、`lib/related.ts`、`components/features/RelatedPosts.tsx`
+- 修改：`lib/markdown.ts`、`lib/posts.ts`、`lib/utils.ts`、`app/layout.tsx`、`app/globals.css`、`app/posts/[slug]/page.tsx`、`app/moments/page.tsx`、`components/features/PostPageClient.tsx`、`components/features/MomentsClient.tsx`、`components/features/MomentsPageWithPaginationClient.tsx`、`lib/i18n/translations/{zh,en,es,ja,de,fr}.json`、`.env.example`、`README.md`、`package.json`、`package-lock.json`、`docs/.ai/config/markdown.md`、`docs/.ai/config/markdown-engine.md`、`docs/.ai/modules/posts.md`、`docs/.ai/modules/moments.md`、`docs/.ai/modules/components.md`、`docs/.ai/changelog.md`
 
 ---
 

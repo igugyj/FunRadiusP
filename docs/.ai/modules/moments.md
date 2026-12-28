@@ -113,11 +113,17 @@ const moment = getMomentById('my-moment');
 
 ## 相关组件
 
+### MomentCard 组件
+
+**路径**: `components/features/MomentCard.tsx
+
+**功能**: 随笔列表共享卡片组件，统一处理摘要折叠、渐变遮罩、图片预览和进入详情页的交互
+
 ### MomentsClient 组件
 
 **路径**: `components/features/MomentsClient.tsx
 
-**功能**: 随笔列表页面的客户端组件，摘要统一折叠为 150px 并显示渐变遮罩与 `momentsPage.readMore` 提示，含 GitHub 仓库卡片时也保持折叠状态
+**功能**: 随笔列表页面的客户端组件，复用 `MomentCard` 渲染条目
 
 ### MomentsDetailPageClient 组件
 
@@ -129,7 +135,7 @@ const moment = getMomentById('my-moment');
 
 **路径**: `components/features/MomentsPageWithPaginationClient.tsx
 
-**功能**: 带分页的随笔列表页面的客户端组件，摘要统一折叠为 150px 并显示渐变遮罩与 `momentsPage.readMore` 提示，含 GitHub 仓库卡片时也保持折叠状态
+**功能**: 带分页的随笔列表页面的客户端组件，复用 `MomentCard` 渲染条目
 
 ### ImageViewer 组件
 
