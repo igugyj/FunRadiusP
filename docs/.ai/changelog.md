@@ -4,6 +4,33 @@
 
 ---
 
+## [2026-12-28]
+
+### 主要变更
+
+- **GitHub Callout 结构与样式对齐 GitHub**
+  - 移除 `lib/markdown.ts` 中拼接原始 HTML 的旧 `remarkGithubCallout` 与 Feather 风格图标
+  - 新增 `lib/markdown/rehype-github-alert.ts`：在 HAST 阶段生成 `div.markdown-alert > p.markdown-alert-title + 内容`，使用 Octicon 图标与 GitHub 标题大小写（Note/Tip/Important/Warning/Caution）
+  - `app/globals.css` 用 `.markdown-alert*` 替换 `.callout*`：GitHub 左竖线、无背景/圆角、14px/500 标题、16px 图标间距以及 Primer light/dark 配色
+  - 保留 `QUOTE`、`CITE`、`REFERENCE`、`SUCCESS`、`FAILURE`、`REFERENCES` 扩展类型（同结构、自定义语义色）；修复 Marker 独占段落时的空段落与同行内容处理
+
+- **Markdown 自动生成 GitHub 仓库分享卡片**
+  - 新增 `lib/markdown/rehype-github-repo-card.ts`：只将正文顶层、独占段落的仓库根链接替换为卡片，忽略标签文字；文件/目录/Issue 等子路径、query/hash、行内链接、列表、表格、引用、Callout 内链接均保持普通链接；卡片带 `target="_blank" rel="noopener noreferrer"`，点击新标签页打开
+  - `components/features/MomentsClient.tsx` 与 `MomentsPageWithPaginationClient.tsx`：移除包裹 Markdown 的外层 `<Link>`，改为卡片容器点击跳转并放行内部链接，修复随笔列表页仓库卡片/链接与外层链接嵌套 `<a>` 的问题；含仓库卡片的随笔摘要不裁切、不加渐变遮罩，`posts`、`docs`、`moments` 均可正常展示与点击卡片
+  - 新增 `lib/repo-card/repo-metadata.ts`：GitHub 仓库根 URL 解析、REST API 请求、ETag 条件请求、磁盘缓存 `.cache/github-repo-cards/`、并发 4、超时 8s、失败回退缓存或普通链接，构建不因卡片失败
+  - 新增 `lib/repo-card/repo-card-shared.ts`：共享类型、字段格式化、语言颜色表与 API 响应清洗
+  - 新增 `components/features/GithubRepoCardRefresh.tsx` 并挂载到 `app/layout.tsx`：卡片进入视口后匿名请求 GitHub API 刷新，30 分钟 sessionStorage 缓存、并发 2、限流后停止；失败保留静态快照
+  - `app/globals.css` 新增 `.gh-repo-card*` 样式：亮/暗主题、整卡可点击、右上角内嵌 GitHub Logo、语言色点、协议、星标与 Fork、移动端适配
+  - 新增环境变量 `GITHUB_TOKEN`（仅构建期可选）与 `NEXT_PUBLIC_GITHUB_CARD_LIVE`（默认开启，设为 `false` 关闭运行时刷新）
+  - 注意：`lib/github/` 会被 `.gitignore` 的 `github/` 规则忽略，因此共享模块放在 `lib/repo-card/`
+
+### 修改文件
+
+- 新增：`lib/markdown/rehype-github-alert.ts`、`lib/markdown/rehype-github-repo-card.ts`、`lib/repo-card/repo-metadata.ts`、`lib/repo-card/repo-card-shared.ts`、`components/features/GithubRepoCardRefresh.tsx`
+- 修改：`lib/markdown.ts`、`app/layout.tsx`、`app/globals.css`、`components/features/MomentsClient.tsx`、`components/features/MomentsPageWithPaginationClient.tsx`、`.env.example`、`README.md`、`docs/.ai/config/markdown.md`、`docs/.ai/config/markdown-engine.md`、`docs/.ai/changelog.md`
+
+---
+
 ## [2026-12-24]
 
 ### 主要变更

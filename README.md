@@ -83,6 +83,8 @@ npm run dev
 | `NEXT_PUBLIC_UMAMI_PROXY_URL`       | Umami Worker 地址（可选：查询走代理 + 上报转发，见 `scripts/umami/worker.js`） |
 | `INDEXNOW_KEY`                      | IndexNow API Key（可选）                                                       |
 | `RSS_MAX_ITEMS`                     | 单个 RSS feed 最多输出的条数（默认 10；合并 feed 为 2 倍）                     |
+| `GITHUB_TOKEN`                      | 构建期读取仓库分享卡片元数据的可选 Token（提高 API 额度，不下发浏览器）       |
+| `NEXT_PUBLIC_GITHUB_CARD_LIVE`      | 仓库卡片运行时静默刷新（默认开启；设为 `false` 关闭）                          |
 
 RSS 地址：`/rss/posts.xml`（文章）、`/rss/moments.xml`（动态）、`/rss/all.xml`（文章 + 动态）。
 

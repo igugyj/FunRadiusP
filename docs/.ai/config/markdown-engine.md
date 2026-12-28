@@ -69,6 +69,8 @@ FunRadiusP 使用基于 unified 生态系统的 Markdown 引擎，具有以下�
 - **标题锚点**: 自动为标题添加锚点链接
 - **代码高亮**: 支持多种编程语言的代码高亮
 - **时间线语法**: 自定义的时间线语法
+- **GitHub Callout**: `> [!NOTE]` 等五种官方 Alert 与 GitHub 结构/配色对齐，并兼容 `QUOTE`、`SUCCESS`、`FAILURE`、`REFERENCES` 等旧扩展类型；由 `lib/markdown/rehype-github-alert.ts` 生成真实 HAST 节点
+- **GitHub 仓库分享卡片**: 独立成段的仓库根链接自动转为自渲染卡片（`lib/markdown/rehype-github-repo-card.ts`、`lib/repo-card/`）；构建期经 GitHub REST API 获取并缓存元数据，运行时由 `components/features/GithubRepoCardRefresh.tsx` 按需刷新；可通过 `NEXT_PUBLIC_GITHUB_CARD_LIVE=false` 关闭运行时刷新，`GITHUB_TOKEN` 仅用于提高构建期额度
 
 ## 性能评估
 
