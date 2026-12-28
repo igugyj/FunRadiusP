@@ -65,6 +65,7 @@
         "notFound": "文章未找到",
         "prevPost": "上一篇：",
         "nextPost": "下一篇：",
+        "relatedPosts": "相关文章",
         "toc": "目录",
         "statsWords": "字数",
         "statsReadTime": "阅读时间",

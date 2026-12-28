@@ -65,6 +65,19 @@ npm run dev
 
 每个目录下直接创建文件夹和 Markdown 文件即可发布内容。本项目的 `content/` 使用了 Git 子模块实现内容与代码分离，但你可以直接使用普通文件夹，无需任何子模块配置。
 
+### 文章强关联推荐
+
+在文章 `index.md` 的 frontmatter 中添加 `related` 字段，可指定多篇强关联文章，构建时会在文章底部展示推荐卡片：
+
+```yaml
+---
+title: 文章标题
+related:
+  - post-a
+  - post-b
+---
+```
+
 > 详细内容格式说明见[部署教程](https://pg25-lsae.eu.org/docs/deployment/)。
 
 ## 配置

@@ -63,6 +63,7 @@
     "notFound": "記事が見つかりません",
     "prevPost": "前の記事: ",
     "nextPost": "次の記事: ",
+    "relatedPosts": "関連記事",
     "toc": "目次",
     "statsWords": "文字数",
     "statsReadTime": "読了時間",

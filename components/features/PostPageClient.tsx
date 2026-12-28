@@ -8,6 +8,8 @@ import GiscusComments from "@/components/features/GiscusComments";
 import ExpandableCover from "@/components/ui/ExpandableCover";
 import MarkdownContent from "@/components/ui/MarkdownContent";
 import PostStats from "@/components/features/PostStats";
+import RelatedPosts from "@/components/features/RelatedPosts";
+import type { RelatedPost } from "@/lib/related";
 
 interface Post {
   id: string;
@@ -27,6 +29,7 @@ interface PostPageClientProps {
   post: Post;
   prev: Post | null;
   next: Post | null;
+  relatedPosts: RelatedPost[];
   htmlContent: string;
   isAutoHideEnabled: boolean;
   slug: string;
@@ -40,6 +43,7 @@ export default function PostPageClient({
   post,
   prev,
   next,
+  relatedPosts,
   htmlContent,
   isAutoHideEnabled,
   slug,
@@ -198,6 +202,9 @@ export default function PostPageClient({
                 {post.licence || "CC BY-NC-SA 4.0"}.
               </p>
             </div>
+
+            {/* 强关联文章 */}
+            <RelatedPosts posts={relatedPosts} />
 
             {/* 上一篇/下一篇 */}
             <div className="grid grid-cols-2 gap-8 mb-12">

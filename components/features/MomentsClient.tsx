@@ -4,7 +4,6 @@ import React, { type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n";
-import { formatMomentTime } from "@/lib/utils";
 import Pagination from "@/components/ui/Pagination";
 import SafeImage from "@/components/ui/SafeImage";
 
@@ -71,9 +70,6 @@ export default function MomentsClient({
           const hasPhotos = moment.photos && moment.photos.length > 0;
           const previewPhotos =
             hasPhotos && moment.photos ? moment.photos.slice(0, 6) : [];
-          const hasRepoCard = /<a\b[^>]*\bclass="[^"]*\bgh-repo-card\b[^"]*"/.test(
-            moment.htmlContent,
-          );
 
           // 确定图片布局
           let photoGridClass = "";
@@ -106,30 +102,26 @@ export default function MomentsClient({
                   className="flex items-center text-sm mb-4"
                   style={{ color: "var(--text)", opacity: 0.7 }}
                 >
-                  <span suppressHydrationWarning>{formatMomentTime(moment.time)}</span>
+                  <span>{moment.time}</span>
                 </div>
               </Link>
 
-              {/* 纯 CSS 限制高度，简单可靠；仓库卡片时刻不裁切，保证整卡可点击 */}
+              {/* 所有摘要统一折叠，含 GitHub 卡片的条目也保持相同的收起状态 */}
               <div className="relative">
                 <div
-                  className={`prose max-w-none mb-4 post-content${
-                    hasRepoCard ? "" : " overflow-hidden"
-                  }`}
-                  style={hasRepoCard ? undefined : { maxHeight: "150px" }}
+                  className="prose max-w-none mb-4 post-content overflow-hidden"
+                  style={{ maxHeight: "150px" }}
                   dangerouslySetInnerHTML={{ __html: moment.htmlContent }}
                 />
                 {/* 渐变遮罩 + 更多提示 */}
-                {!hasRepoCard && (
-                  <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[var(--background)] to-transparent flex items-end justify-end pr-4 pb-2">
-                    <span
-                      className="text-sm font-medium"
-                      style={{ color: "var(--primary)" }}
-                    >
-                      {t("momentsPage.readMore")}
-                    </span>
-                  </div>
-                )}
+                <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[var(--background)] to-transparent flex items-end justify-end pr-4 pb-2">
+                  <span
+                    className="text-sm font-medium"
+                    style={{ color: "var(--primary)" }}
+                  >
+                    {t("momentsPage.readMore")}
+                  </span>
+                </div>
               </div>
 
               {hasPhotos && previewPhotos.length > 0 && (

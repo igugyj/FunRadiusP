@@ -33,14 +33,19 @@ export function getTagSize(count: number): string {
   return 'text-base';
 }
 
-// 格式化日期
-export function formatDate(dateString: string): string {
+// 格式化日期（统一为 YYYY-MM-DD，避免随界面语言变化）
+export function formatDate(dateString: string | Date): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  if (Number.isNaN(date.getTime())) return String(dateString);
+
+  // frontmatter 中的纯日期会被解析为 UTC 零点，使用 UTC 取值避免时区偏移
+  const isDateOnly =
+    dateString instanceof Date ||
+    /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(dateString);
+  const year = isDateOnly ? date.getUTCFullYear() : date.getFullYear();
+  const month = String((isDateOnly ? date.getUTCMonth() : date.getMonth()) + 1).padStart(2, '0');
+  const day = String(isDateOnly ? date.getUTCDate() : date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function formatShortDate(dateString: string): string {
@@ -50,16 +55,21 @@ export function formatShortDate(dateString: string): string {
   return `${mm}-${dd}`;
 }
 
-// 格式化随笔时间（显示到分钟）
-export function formatMomentTime(dateString: string): string {
+// 格式化随笔时间（统一为 YYYY-MM-DD HH:mm，显示到分钟）
+export function formatMomentTime(dateString: string | Date): string {
   const date = new Date(dateString);
-  return date.toLocaleString("zh-CN", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  if (Number.isNaN(date.getTime())) return String(dateString);
+
+  // frontmatter 中的纯日期/无时区时间会被 YAML 解析为 UTC 的 Date 对象，使用 UTC 取值避免时区偏移
+  const isYamlDate =
+    dateString instanceof Date ||
+    /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(dateString);
+  const year = isYamlDate ? date.getUTCFullYear() : date.getFullYear();
+  const month = String((isYamlDate ? date.getUTCMonth() : date.getMonth()) + 1).padStart(2, "0");
+  const day = String(isYamlDate ? date.getUTCDate() : date.getDate()).padStart(2, "0");
+  const hour = String(isYamlDate ? date.getUTCHours() : date.getHours()).padStart(2, "0");
+  const minute = String(isYamlDate ? date.getUTCMinutes() : date.getMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day} ${hour}:${minute}`;
 }
 
 // 大数字进位：1.2k / 1.2m / 1.2b（去掉尾随 .0）

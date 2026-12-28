@@ -16,7 +16,37 @@ export interface Post {
   player: any;
   author: string | undefined;
   licence: string | undefined;
+  related: string[];
   content: string;
+}
+
+// 规范化 frontmatter 中的 related 字段，支持数组/逗号分隔字符串与 /posts/<id>/ 写法
+export function normalizeRelatedIds(value: unknown): string[] {
+  const rawList = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(",")
+      : [];
+
+  const ids: string[] = [];
+  const seen = new Set<string>();
+
+  for (const item of rawList) {
+    if (typeof item !== "string") continue;
+
+    let id = item.trim();
+    if (!id) continue;
+
+    id = id.replace(/^\/+/, "");
+    if (id.startsWith("posts/")) id = id.slice("posts/".length);
+    id = id.replace(/\/+$/, "").replace(/\.md$/i, "");
+
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    ids.push(id);
+  }
+
+  return ids;
 }
 
 // 处理图片路径，将相对路径转换为绝对路径
@@ -100,6 +130,7 @@ export function getPosts(): Post[] {
           player: data.player,
           author: data.author as string | undefined,
           licence: data.licence as string | undefined,
+          related: normalizeRelatedIds(data.related),
           content: content || "",
         };
       } catch (error) {
@@ -136,6 +167,7 @@ export function getPostById(id: string): Post | null {
       player: data.player,
       author: data.author as string | undefined,
       licence: data.licence as string | undefined,
+      related: normalizeRelatedIds(data.related),
       content: content || "",
     };
   } catch (error) {

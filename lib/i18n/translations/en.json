@@ -63,6 +63,7 @@
     "notFound": "Article Not Found",
     "prevPost": "Previous: ",
     "nextPost": "Next: ",
+    "relatedPosts": "Related Posts",
     "toc": "Table of Contents",
     "statsWords": "Word count",
     "statsReadTime": "Reading time",

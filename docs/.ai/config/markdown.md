@@ -162,7 +162,7 @@ Callout 在 `remark-rehype` 之后由 `lib/markdown/rehype-github-alert.ts` 处�
 
 卡片必须展示：`owner/repo`、仓库介绍、主要语言及颜色点、协议、星标数与 Fork 数；右上角为内嵌 GitHub Logo SVG，整张卡片是一个普通 `<a>` 链接，点击在新标签页打开（`target="_blank" rel="noopener noreferrer"`）。
 
-文章（`posts`）、文档（`docs`）、随笔（`moments` 列表与详情）以及 spec 页面都通过 `markdownToHtml` 渲染，因此都支持仓库卡片与 Callout。随笔列表页的卡片容器使用点击事件跳转详情，不再用外层 `<Link>` 包裹 Markdown 内容，避免与卡片链接形成非法嵌套 `<a>`；包含仓库卡片的随笔摘要也不裁切、不显示渐变遮罩，保证整张卡片可点击。
+文章（`posts`）、文档（`docs`）、随笔（`moments` 列表与详情）以及 spec 页面都通过 `markdownToHtml` 渲染，因此都支持仓库卡片与 Callout。随笔列表页的卡片容器使用点击事件跳转详情，不再用外层 `<Link>` 包裹 Markdown 内容，避免与卡片链接形成非法嵌套 `<a>`；所有随笔摘要统一折叠为 150px 并显示渐变遮罩与底部提示，包含仓库卡片的条目也不会被撑开。
 
 元数据与缓存：
 

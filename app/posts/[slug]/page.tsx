@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { getPostById, getPosts, Post } from "../../../lib/posts";
+import { resolveRelatedPosts } from "../../../lib/related";
 import { formatDate, getPrevNextPosts } from "../../../lib/utils";
 import { getReadingStats } from "../../../lib/reading";
 import { markdownToHtml } from "../../../lib/markdown";
@@ -65,6 +66,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com").replace(/\/+$/, "");
   const posts: Post[] = getPosts();
   const { prev, next } = getPrevNextPosts(posts, post.id);
+  const relatedPosts = resolveRelatedPosts(post.related, post.id, posts);
   const htmlContent = await markdownToHtml(post.content, { type: 'post', id: post.id });
   const readingStats = getReadingStats(post.content);
 
@@ -117,6 +119,7 @@ export default async function PostPage({ params }: PostPageProps) {
         post={formattedPost}
         prev={formattedPrev}
         next={formattedNext}
+        relatedPosts={relatedPosts}
         htmlContent={htmlContent}
         isAutoHideEnabled={isAutoHideEnabled}
         slug={slug}

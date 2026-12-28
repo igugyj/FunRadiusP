@@ -47,6 +47,7 @@ tags: [Next.js, React, TypeScript]  # 标签（英文）
 draft: false           # 是否为草稿
 author: 小明           # 作者（可选，默认使用 NEXT_PUBLIC_AUTHOR_NAME）
 licence: MIT           # 许可证（可选，默认 CC BY-NC-SA 4.0）
+related: [post-a, post-b]  # 强关联文章 ID 列表（可选，支持多篇）
 player:                # 音乐播放器配置（可选）
   source: "netease"   # 音源类型："netease" 或 "local"
   link: "2085549628" # 网易云歌曲ID、完整URL或本地文件路径
@@ -155,6 +156,22 @@ import { getPostsByYear } from '@/lib/posts';
 const posts = getPostsByYear('2025');
 ```
 
+### resolveRelatedPosts(relatedIds, currentPostId, allPosts?)
+
+**路径**: `lib/related.ts`
+
+**功能**: 将文章 `related` 字段中的 ID 列表解析为关联文章数据，构建期调用
+
+**参数**:
+- `relatedIds`: 作者声明的关联文章 ID 列表
+- `currentPostId`: 当前文章 ID（用于跳过自身）
+- `allPosts`: 可选的全部文章列表，默认调用 `getPosts()`
+
+**行为**:
+- 按作者填写顺序返回，自动去重
+- 跳过自身、不存在、草稿或已删除的文章，并通过 `console.warn` 输出构建警告
+- 返回 `RelatedPost[]`（`id / title / description / published / image / category / tags`）
+
 ## 类型定义
 
 ### Post 接口
@@ -173,8 +190,29 @@ interface Post {
   image: string | undefined; // 文章封面图片
   author: string | undefined; // 作者（可选）
   licence: string | undefined; // 许可证（可选）
+  related: string[];   // 强关联文章 ID 列表（可选，默认空数组）
 }
 ```
+
+### 强关联文章（related）
+
+在文章 frontmatter 中使用 `related` 声明强关联文章，构建时解析并显示在文章底部（版权声明之后、上一篇/下一篇之前）：
+
+```yaml
+---
+title: 文章标题
+related:
+  - note-android-galgame
+  - note-rime-config
+---
+```
+
+- 支持多篇关联文章，按声明顺序展示
+- 也支持单字符串写法 `related: note-android-galgame` 或逗号分隔 `related: post-a, post-b`
+- 兼容 `posts/<id>`、`/posts/<id>/`、`<id>.md` 等写法，自动规范化为文章 ID
+- 自动去重并跳过当前文章自身
+- 不存在、已删除或草稿状态的文章会被跳过，并在构建时输出警告
+- 卡片组件为 `components/features/RelatedPosts.tsx`，长条卡片竖直排列，展示标题、简介、日期与分类，不显示封面
 
 ### 音乐播放器配置
 

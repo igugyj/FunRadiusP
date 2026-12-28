@@ -117,7 +117,7 @@ const moment = getMomentById('my-moment');
 
 **路径**: `components/features/MomentsClient.tsx
 
-**功能**: 随笔列表页面的客户端组件
+**功能**: 随笔列表页面的客户端组件，摘要统一折叠为 150px 并显示渐变遮罩与 `momentsPage.readMore` 提示，含 GitHub 仓库卡片时也保持折叠状态
 
 ### MomentsDetailPageClient 组件
 
@@ -129,7 +129,7 @@ const moment = getMomentById('my-moment');
 
 **路径**: `components/features/MomentsPageWithPaginationClient.tsx
 
-**功能**: 带分页的随笔列表页面的客户端组件
+**功能**: 带分页的随笔列表页面的客户端组件，摘要统一折叠为 150px 并显示渐变遮罩与 `momentsPage.readMore` 提示，含 GitHub 仓库卡片时也保持折叠状态
 
 ### ImageViewer 组件
 
@@ -154,6 +154,7 @@ const moment = getMomentById('my-moment');
 ### 3. 时间格式
 
 - 使用 ISO 8601 格式（YYYY-MM-DDTHH:mm:ssZ）
+- 列表与详情页统一显示为 `YYYY-MM-DD HH:mm`（不随界面语言变化）
 - 按时间倒序显示
 - 最新的随笔在最前面
 

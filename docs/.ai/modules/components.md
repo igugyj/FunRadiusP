@@ -35,6 +35,7 @@ components/
 │   ├── MomentsPageWithPaginationClient.tsx
 │   ├── MusicPlayer.tsx
 │   ├── PostPageClient.tsx
+│   ├── RelatedPosts.tsx
 │   ├── TagPageClient.tsx
 │   └── TagsClient.tsx
 ├── i18n/                    # 国际化相关组件
@@ -212,11 +213,17 @@ export default function BackToTop() {
 
 **功能**: 文章详情页面的客户端组件
 
+#### RelatedPosts 组件
+
+**路径**: `components/features/RelatedPosts.tsx
+
+**功能**: 文章详情页底部强关联文章长条卡片列表，竖直排列，展示标题、简介、日期与分类，不显示封面；数据由 `lib/related.ts` 在构建期根据 frontmatter `related` 解析
+
 #### MomentsClient 组件
 
 **路径**: `components/features/MomentsClient.tsx
 
-**功能**: 随笔列表页面的客户端组件
+**功能**: 随笔列表页面的客户端组件，摘要统一折叠为 150px 并显示渐变遮罩与 `momentsPage.readMore` 提示，含 GitHub 仓库卡片时也保持折叠状态
 
 #### MomentsDetailPageClient 组件
 
@@ -228,7 +235,7 @@ export default function BackToTop() {
 
 **路径**: `components/features/MomentsPageWithPaginationClient.tsx
 
-**功能**: 带分页的随笔列表页面的客户端组件
+**功能**: 带分页的随笔列表页面的客户端组件，摘要统一折叠为 150px 并显示渐变遮罩与 `momentsPage.readMore` 提示，含 GitHub 仓库卡片时也保持折叠状态
 
 #### DocsClient 组件
 

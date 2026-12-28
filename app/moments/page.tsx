@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getMoments } from "../../lib/moments";
-import { paginate } from "../../lib/utils";
+import { paginate, formatMomentTime } from "../../lib/utils";
 import { markdownToHtml } from "../../lib/markdown";
 import StructuredData from "../../components/ui/StructuredData";
 import MomentsClient from "../../components/features/MomentsClient";
@@ -34,7 +34,7 @@ export default async function MomentsPage() {
           type: "moment",
           id: moment.id,
         });
-        return { ...moment, htmlContent };
+        return { ...moment, time: formatMomentTime(moment.time), htmlContent };
       }),
     )
   ).filter((item): item is NonNullable<typeof item> => item !== null);

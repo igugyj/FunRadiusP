@@ -217,6 +217,22 @@ body {
   border: 1px solid rgba(255, 105, 180, calc(0.1 * var(--component-opacity)));
 }
 
+/* 关联文章卡片 */
+.related-post-card {
+  @apply rounded-lg shadow-card overflow-hidden relative z-20 flex transition-all duration-300;
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+  border: 1px solid rgba(255, 105, 180, calc(0.1 * var(--component-opacity)));
+}
+
+.related-post-card:hover {
+  @apply shadow-lg;
+  transform: translateY(-2px);
+}
+
 /* 年份导航卡片 - 更紧凑的样式 */
 .year-nav-card {
   /* padding: 0px;

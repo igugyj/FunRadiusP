@@ -16,7 +16,7 @@
 
 - **Markdown 自动生成 GitHub 仓库分享卡片**
   - 新增 `lib/markdown/rehype-github-repo-card.ts`：只将正文顶层、独占段落的仓库根链接替换为卡片，忽略标签文字；文件/目录/Issue 等子路径、query/hash、行内链接、列表、表格、引用、Callout 内链接均保持普通链接；卡片带 `target="_blank" rel="noopener noreferrer"`，点击新标签页打开
-  - `components/features/MomentsClient.tsx` 与 `MomentsPageWithPaginationClient.tsx`：移除包裹 Markdown 的外层 `<Link>`，改为卡片容器点击跳转并放行内部链接，修复随笔列表页仓库卡片/链接与外层链接嵌套 `<a>` 的问题；含仓库卡片的随笔摘要不裁切、不加渐变遮罩，`posts`、`docs`、`moments` 均可正常展示与点击卡片
+  - `components/features/MomentsClient.tsx` 与 `MomentsPageWithPaginationClient.tsx`：移除包裹 Markdown 的外层 `<Link>`，改为卡片容器点击跳转并放行内部链接，修复随笔列表页仓库卡片/链接与外层链接嵌套 `<a>` 的问题；所有随笔摘要统一折叠为 150px 并显示渐变遮罩与底部提示，含仓库卡片的条目不再被撑开，详情入口保持可见
   - 新增 `lib/repo-card/repo-metadata.ts`：GitHub 仓库根 URL 解析、REST API 请求、ETag 条件请求、磁盘缓存 `.cache/github-repo-cards/`、并发 4、超时 8s、失败回退缓存或普通链接，构建不因卡片失败
   - 新增 `lib/repo-card/repo-card-shared.ts`：共享类型、字段格式化、语言颜色表与 API 响应清洗
   - 新增 `components/features/GithubRepoCardRefresh.tsx` 并挂载到 `app/layout.tsx`：卡片进入视口后匿名请求 GitHub API 刷新，30 分钟 sessionStorage 缓存、并发 2、限流后停止；失败保留静态快照
@@ -24,10 +24,19 @@
   - 新增环境变量 `GITHUB_TOKEN`（仅构建期可选）与 `NEXT_PUBLIC_GITHUB_CARD_LIVE`（默认开启，设为 `false` 关闭运行时刷新）
   - 注意：`lib/github/` 会被 `.gitignore` 的 `github/` 规则忽略，因此共享模块放在 `lib/repo-card/`
 
+- **文章强关联推荐（frontmatter `related`）**
+  - `lib/posts.ts`：`Post` 新增 `related: string[]`，解析 frontmatter 的 `related` 字段并规范化（支持数组、单字符串、逗号分隔、`/posts/<id>/`、`<id>.md`），去重保序
+  - 新增 `lib/related.ts`：`resolveRelatedPosts()` 在构建期解析关联文章，跳过自身/不存在/草稿/已删除文章并输出构建警告
+  - 新增 `components/features/RelatedPosts.tsx`：文章底部卡片列表，长条样式竖直排列，展示标题、简介、日期与分类，不显示封面
+  - `app/posts/[slug]/page.tsx` 与 `components/features/PostPageClient.tsx`：传入并在版权声明之后、上一篇/下一篇之前渲染关联文章区域
+  - `app/globals.css` 新增 `.related-post-card*` 样式，适配亮/暗主题
+  - 6 个语言文件新增 `posts.relatedPosts` 文案
+  - `lib/utils.ts`：`formatDate()` 统一输出 `YYYY-MM-DD`，`formatMomentTime()` 统一输出 `YYYY-MM-DD HH:mm`，避免文章与随笔日期随界面语言切换而变化
+
 ### 修改文件
 
-- 新增：`lib/markdown/rehype-github-alert.ts`、`lib/markdown/rehype-github-repo-card.ts`、`lib/repo-card/repo-metadata.ts`、`lib/repo-card/repo-card-shared.ts`、`components/features/GithubRepoCardRefresh.tsx`
-- 修改：`lib/markdown.ts`、`app/layout.tsx`、`app/globals.css`、`components/features/MomentsClient.tsx`、`components/features/MomentsPageWithPaginationClient.tsx`、`.env.example`、`README.md`、`docs/.ai/config/markdown.md`、`docs/.ai/config/markdown-engine.md`、`docs/.ai/changelog.md`
+- 新增：`lib/markdown/rehype-github-alert.ts`、`lib/markdown/rehype-github-repo-card.ts`、`lib/repo-card/repo-metadata.ts`、`lib/repo-card/repo-card-shared.ts`、`components/features/GithubRepoCardRefresh.tsx`、`lib/related.ts`、`components/features/RelatedPosts.tsx`
+- 修改：`lib/markdown.ts`、`lib/posts.ts`、`lib/utils.ts`、`app/layout.tsx`、`app/globals.css`、`app/posts/[slug]/page.tsx`、`components/features/PostPageClient.tsx`、`components/features/MomentsClient.tsx`、`components/features/MomentsPageWithPaginationClient.tsx`、`lib/i18n/translations/{zh,en,es,ja,de,fr}.json`、`.env.example`、`README.md`、`docs/.ai/config/markdown.md`、`docs/.ai/config/markdown-engine.md`、`docs/.ai/modules/posts.md`、`docs/.ai/modules/components.md`、`docs/.ai/changelog.md`
 
 ---
 
