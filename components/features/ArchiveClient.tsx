@@ -29,7 +29,7 @@ export default function ArchiveClient({
     <div className="max-w-6xl mx-auto">
       <div className="flex flex-col lg:flex-row gap-8">
         <aside className="lg:w-48 flex-shrink-0">
-          <div className="card year-nav-card sticky top-30">
+          <div className="card year-nav-card sticky header-aware-sticky">
             <h2 className="text-lg font-semibold mb-3 text-primary">
               {t("archivePage.yearNav")}
             </h2>

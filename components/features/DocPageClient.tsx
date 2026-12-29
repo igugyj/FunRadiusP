@@ -32,9 +32,11 @@ interface DocPageClientProps {
 function DocSidebar({
   collection,
   currentDocId,
+  scrollClassName = "max-h-[calc(100vh-12rem)]",
 }: {
   collection: DocCollection;
   currentDocId: string;
+  scrollClassName?: string;
 }) {
   return (
     <div className="card">
@@ -46,7 +48,7 @@ function DocSidebar({
         <span className="text-2xl">{collection.icon}</span>
         <span className="font-bold">{collection.title}</span>
       </Link>
-      <div className="space-y-1 max-h-[calc(100vh-12rem)] overflow-y-auto">
+      <div className={`space-y-1 ${scrollClassName} overflow-y-auto`}>
         {collection.docs.map((doc, index) => (
           <Link
             key={doc.id}
@@ -85,8 +87,12 @@ export default function DocPageClient({
         {/* 左侧 - 文件目录 - 靠左停靠 */}
         <div className="lg:w-72 flex-shrink-0 hidden lg:block">
           {isAutoHideEnabled ? (
-            <div className="sticky top-4 pl-4">
-              <DocSidebar collection={collection} currentDocId={doc.id} />
+            <div className="sticky header-aware-sticky pl-4">
+              <DocSidebar
+                collection={collection}
+                currentDocId={doc.id}
+                scrollClassName="header-aware-scroll header-aware-scroll--doc"
+              />
             </div>
           ) : (
             <div className="sticky top-24 pl-4">
@@ -179,12 +185,12 @@ export default function DocPageClient({
         {/* 右侧 - 文章目录 - 靠右停靠 */}
         <div className="lg:w-72 flex-shrink-0 hidden xl:block">
           {isAutoHideEnabled ? (
-            <div className="sticky top-4 pr-4">
+            <div className="sticky header-aware-sticky pr-4">
               <div className="card">
                 <h3 className="text-lg font-semibold mb-4">
                   {t("common.toc")}
                 </h3>
-                <div className="max-h-[calc(100vh-8rem)] overflow-y-auto">
+                <div className="header-aware-scroll overflow-y-auto">
                   <TableOfContents content={htmlContent} />
                 </div>
               </div>

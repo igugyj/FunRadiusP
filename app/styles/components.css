@@ -9,6 +9,34 @@
   border: 1px solid rgba(255, 105, 180, calc(0.1 * var(--component-opacity)));
 }
 
+/* 粘性目录/侧栏：导航栏自动隐藏时，在导航栏可见时下移并收缩，避免被遮挡 */
+:root {
+  --header-height: 4rem;
+}
+
+.header-aware-sticky {
+  --header-offset: 0px;
+  position: sticky;
+  top: calc(var(--header-offset) + 1rem);
+  transition: top 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+html[data-header-visible="true"] .header-aware-sticky {
+  --header-offset: var(--header-height);
+}
+
+.header-aware-scroll {
+  --scroll-gap: 8rem; /* 对应原来的 max-h-[calc(100vh-8rem)] */
+  max-height: calc(
+    100vh - var(--header-offset, 0px) - var(--scroll-gap)
+  );
+  transition: max-height 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.header-aware-scroll--doc {
+  --scroll-gap: 12rem; /* 对应原来的 max-h-[calc(100vh-12rem)] */
+}
+
 /* 随笔心情徽章 */
 .moment-mood-badge {
   display: inline-flex;

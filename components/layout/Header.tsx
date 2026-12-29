@@ -63,6 +63,34 @@ export default function Header() {
     }
   }, [isMobile]);
 
+  // 将导航栏实际高度同步到全局 CSS 变量，供粘性目录/侧栏让位使用
+  useEffect(() => {
+    const root = document.documentElement;
+    const header = headerRef.current;
+    if (!header) return;
+
+    const syncHeight = () => {
+      root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    };
+    syncHeight();
+
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  // 将导航栏可见状态同步到 <html>，粘性目录/侧栏据此下移与收缩
+  useEffect(() => {
+    const root = document.documentElement;
+    const visible = !isAutoHideEnabled || isMobile || isHeaderVisible;
+    root.setAttribute("data-header-visible", visible ? "true" : "false");
+    return () => {
+      root.removeAttribute("data-header-visible");
+    };
+  }, [isAutoHideEnabled, isMobile, isHeaderVisible]);
+
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";
@@ -215,7 +243,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-40 shadow-sm backdrop-blur-md transition-transform duration-2000 ease-out ${
+      className={`fixed top-0 left-0 right-0 z-40 shadow-sm backdrop-blur-md transition-transform duration-200 ease-out ${
         isAutoHideEnabled && !isMobile
           ? isHeaderVisible
             ? "translate-y-0"

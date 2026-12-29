@@ -258,12 +258,12 @@ export default function PostPageClient({
           <div className="lg:w-1/4 flex-shrink-0 hidden lg:block">
             {/* 目录 */}
             {isAutoHideEnabled ? (
-              <div className="sticky top-4">
+              <div className="sticky header-aware-sticky">
                 <div className="card">
                   <h3 className="text-lg font-semibold mb-4">
                     {t("posts.toc")}
                   </h3>
-                  <div className="max-h-[calc(100vh-8rem)] overflow-y-auto">
+                  <div className="header-aware-scroll overflow-y-auto">
                     <TableOfContents content={htmlContent} />
                   </div>
                 </div>
