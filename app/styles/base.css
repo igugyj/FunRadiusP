@@ -1,0 +1,202 @@
+@font-face {
+  font-family: "XiaolaiMono";
+  src: url("/font/XiaolaiMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
+@font-face {
+  font-family: "MapleMono";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.0.8/files/maple-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MapleMono";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.0.8/files/maple-mono-latin-400-italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MapleMono";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.0.8/files/maple-mono-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MapleMono";
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.0.8/files/maple-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+:root {
+  --primary: #ff69b4;
+  --secondary: #ffe0f0;
+  --dark: #e055a0;
+  --background: #fef7fc;
+  --text: #4a4a4a;
+  --card-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --header-bg: rgba(254, 247, 252, 0.8);
+  --mobile-menu-bg: rgba(254, 247, 252, 0.9);
+  --card-border: rgba(255, 105, 180, 0.1);
+  --code-copy-border: rgba(255, 105, 180, 0.3);
+  --table-border: rgba(255, 105, 180, 0.2);
+  --gradient-start: #fedde4;
+  --gradient-end: #fffbfa;
+  --light-gradient-mid: #ffecef;
+  --component-opacity: 1;
+}
+
+/* 暗色主题 */
+.dark {
+  --primary: #ff85c2;
+  --secondary: #2d1a27;
+  --dark: #ff69b4;
+  --background: #1a1a1a;
+  --text: #e0e0e0;
+  --card-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --header-bg: rgba(26, 26, 26, 0.85);
+  --mobile-menu-bg: rgba(26, 26, 26, 0.95);
+  --card-border: rgba(255, 133, 194, 0.1);
+  --code-copy-border: rgba(255, 133, 194, 0.3);
+  --table-border: rgba(255, 133, 194, 0.2);
+  --gradient-start: #2d1a27;
+  --gradient-end: #26272b;
+}
+
+html {
+  scroll-padding-top: 200px !important;
+}
+
+/* 导航栏半透明背景 */
+header {
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 80%),
+    transparent
+  );
+  backdrop-filter: blur(12px);
+  font-family:
+    "XiaolaiMono",
+    /* "MapleMono", */ -apple-system;
+  font-weight: 700;
+}
+
+/* 移动端菜单半透明背景 */
+header > div:nth-child(2) {
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 90%),
+    transparent
+  );
+}
+
+/* 桌面端更多菜单下拉背景 */
+header .dropdown-menu {
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family:
+    "XiaolaiMono",
+    /* "MapleMono", */ -apple-system;
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+/* 确保所有有id的元素都有足够的scroll-margin-top */
+[id] {
+  scroll-margin-top: 200px !important;
+}
+
+/* 确保所有标题都有足够的scroll-margin-top */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  scroll-margin-top: 200px !important;
+}
+
+/* 最底层：渐变背景 */
+body {
+  background: linear-gradient(
+    180deg,
+    var(--gradient-start) 0%,
+    var(--gradient-end) 80%
+  );
+  background-attachment: fixed;
+  background-size: cover;
+  position: relative;
+}
+
+/* 背景图片层 - 在粒子特效之上 */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 主页背景图片 */
+body:has(#home-page)::before {
+  background-image: url("/backgrounds/Sakei_142006973_p0.png");
+}
+
+/* 其他页面背景图片 */
+body:not(:has(#home-page))::before {
+  background-image: url("/backgrounds/miraikanai_137453472_p0.png");
+}
+
+/* 暗色主题主页背景图片 */
+.dark body:has(#home-page)::before {
+  background-image: url("/backgrounds/miraikanai_128453927_p0.png");
+}
+
+/* 暗色主题其他页面背景图片 */
+.dark body:not(:has(#home-page))::before {
+  background-image: url("/backgrounds/artworks_132102535_p3.png");
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}

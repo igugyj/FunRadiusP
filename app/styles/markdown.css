@@ -1,0 +1,623 @@
+/* Markdown 内容样式 */
+
+/* 遮罩文字：默认像普通行内文本一样参与排版，hover/focus 后显示 */
+.spoiler {
+  display: inline;
+  color: transparent;
+  background-color: #000;
+  border-radius: 8px;
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.spoiler * {
+  color: inherit;
+}
+
+.spoiler:hover,
+.spoiler:focus {
+  color: inherit;
+  background-color: transparent;
+}
+
+.spoiler:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.prose {
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* 文章与文档正文使用 Maple Mono CN，其余界面保持小濑字体 */
+.maple-content {
+  font-family: "Maple Mono CN", "XiaolaiMono", -apple-system, sans-serif;
+}
+
+.maple-content code,
+.maple-content kbd,
+.maple-content samp,
+.maple-content pre {
+  font-family: "Maple Mono CN", "XiaolaiMono", monospace;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.5em;
+}
+
+.prose h1 {
+  font-size: 2.25em;
+  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 0.3em;
+}
+
+.prose h2 {
+  font-size: 1.875em;
+  border-bottom: 1px solid var(--secondary);
+  padding-bottom: 0.3em;
+}
+
+.prose h3 {
+  font-size: 1.5em;
+}
+
+.prose h4 {
+  font-size: 1.25em;
+}
+
+.prose p {
+  margin-bottom: 1em;
+}
+
+.prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.prose a:hover {
+  color: var(--dark);
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose ul,
+.prose ol {
+  margin: 1em 0;
+  padding-left: 2em;
+  list-style-position: outside;
+}
+
+/* 恢复被 Tailwind Preflight 重置的列表标记 */
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose ul ul {
+  list-style-type: circle;
+}
+
+.prose ul ul ul {
+  list-style-type: square;
+}
+
+.prose ol {
+  list-style-type: decimal;
+}
+
+.prose ol ol {
+  list-style-type: lower-alpha;
+}
+
+.prose ol ol ol {
+  list-style-type: lower-roman;
+}
+
+/* GFM 任务列表自带 checkbox，不显示圆点 */
+.prose ul.contains-task-list {
+  list-style-type: none;
+  padding-left: 0.5em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+/* 列表标记颜色跟随主题粉色 */
+.prose li::marker {
+  color: var(--primary);
+}
+
+.prose blockquote {
+  border-left: 4px solid var(--primary);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--text);
+  font-style: italic;
+  background-color: var(--secondary);
+  padding: 1em;
+  border-radius: 0 8px 8px 0;
+}
+
+.prose code {
+  background-color: var(--secondary);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.875em;
+  color: var(--dark);
+}
+
+.prose pre {
+  background-color: var(--secondary);
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.875em;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--table-border);
+  padding: 0.75em;
+  text-align: left;
+}
+
+.prose th {
+  background-color: var(--secondary);
+  font-weight: 600;
+}
+
+.prose tr:nth-child(even) {
+  background-color: var(--secondary);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1em auto;
+  display: block;
+}
+
+.prose p:has(img[src*="shields.io"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  align-items: center;
+}
+
+.prose p:has(img[src*="shields.io"]) img {
+  display: inline;
+  margin: 0;
+}
+
+.prose hr {
+  border: none;
+  border-top: 2px solid var(--secondary);
+  margin: 2em 0;
+}
+
+/* 文章内容中的图片样式 */
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 1.5em 0;
+  display: block;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* 确保文章内容不会溢出 */
+.post-content {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 修复表格溢出 */
+.post-content table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* 修复代码块溢出 */
+.post-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* 目录滚动条样式 */
+.sticky .card {
+  max-height: calc(100vh - 2rem);
+}
+
+.sticky .card > div {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--secondary);
+}
+
+.sticky .card > div::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sticky .card > div::-webkit-scrollbar-track {
+  background: var(--secondary);
+  border-radius: 3px;
+}
+
+.sticky .card > div::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.sticky .card > div::-webkit-scrollbar-thumb:hover {
+  background: var(--dark);
+}
+
+/* GitHub Markdown Alerts
+   结构与配色对齐 github.com 当前的 .markdown-alert（Primer light/dark tokens）。
+   标题、边框、间距使用 GitHub 的值；正文承接站点排版。 */
+.prose .markdown-alert {
+  --gh-alert-color: #0969da;
+  --gh-alert-border: #0969da;
+  margin: 0 0 16px;
+  padding: 0.5rem 1rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-left: 0.25em solid var(--gh-alert-border);
+  border-radius: 0;
+  font-style: normal;
+}
+
+.prose .markdown-alert > :first-child {
+  margin-top: 0;
+}
+
+.prose .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.prose .markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  margin: 0 0 16px;
+  color: var(--gh-alert-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.prose .markdown-alert .markdown-alert-title:last-child {
+  margin-bottom: 0;
+}
+
+.prose .markdown-alert .markdown-alert-title .octicon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 0.5rem;
+  overflow: visible;
+  fill: currentColor;
+  vertical-align: text-bottom;
+}
+
+/* 官方五种类型：与 GitHub 一致的 light 主题 token */
+.prose .markdown-alert-note {
+  --gh-alert-color: #0969da;
+  --gh-alert-border: #0969da;
+}
+
+.prose .markdown-alert-tip {
+  --gh-alert-color: #1a7f37;
+  --gh-alert-border: #1f883d;
+}
+
+.prose .markdown-alert-important {
+  --gh-alert-color: #8250df;
+  --gh-alert-border: #8250df;
+}
+
+.prose .markdown-alert-warning {
+  --gh-alert-color: #9a6700;
+  --gh-alert-border: #9a6700;
+}
+
+.prose .markdown-alert-caution {
+  --gh-alert-color: #cf222e;
+  --gh-alert-border: #cf222e;
+}
+
+/* 官方五种类型：GitHub dark 主题 token */
+.dark .prose .markdown-alert-note {
+  --gh-alert-color: #4493f8;
+  --gh-alert-border: #1f6feb;
+}
+
+.dark .prose .markdown-alert-tip {
+  --gh-alert-color: #3fb950;
+  --gh-alert-border: #238636;
+}
+
+.dark .prose .markdown-alert-important {
+  --gh-alert-color: #ab7df8;
+  --gh-alert-border: #8957e5;
+}
+
+.dark .prose .markdown-alert-warning {
+  --gh-alert-color: #d29922;
+  --gh-alert-border: #9e6a03;
+}
+
+.dark .prose .markdown-alert-caution {
+  --gh-alert-color: #f85149;
+  --gh-alert-border: #da3633;
+}
+
+/* 项目扩展类型（GitHub 没有这些类型），沿用相同结构但使用自己的语义色 */
+.prose .markdown-alert-quote {
+  --gh-alert-color: var(--primary);
+  --gh-alert-border: var(--primary);
+}
+
+.prose .markdown-alert-success {
+  --gh-alert-color: #1a7f37;
+  --gh-alert-border: #1f883d;
+}
+
+.prose .markdown-alert-failure {
+  --gh-alert-color: #cf222e;
+  --gh-alert-border: #cf222e;
+}
+
+.prose .markdown-alert-references {
+  --gh-alert-color: #0969da;
+  --gh-alert-border: #0969da;
+}
+
+.dark .prose .markdown-alert-success {
+  --gh-alert-color: #3fb950;
+  --gh-alert-border: #238636;
+}
+
+.dark .prose .markdown-alert-failure {
+  --gh-alert-color: #f85149;
+  --gh-alert-border: #da3633;
+}
+
+.dark .prose .markdown-alert-references {
+  --gh-alert-color: #4493f8;
+  --gh-alert-border: #1f6feb;
+}
+
+/* GitHub 仓库分享卡片（由 Markdown 引擎自行渲染，无 iframe / 第三方卡片服务） */
+.gh-repo-card {
+  --gh-card-bg: #ffffff;
+  --gh-card-bg-hover: #f6f8fa;
+  --gh-card-border: #d0d7de;
+  --gh-card-muted: #57606a;
+  --gh-card-text: #1f2328;
+  --gh-card-shadow: 0 1px 2px rgba(31, 35, 40, 0.06);
+  --gh-card-shadow-hover: 0 8px 24px rgba(140, 149, 159, 0.22);
+  position: relative;
+  display: block;
+  margin: 1.5em 0;
+  padding: 1.05rem 3.25rem 1rem 1.2rem;
+  overflow: hidden;
+  color: var(--gh-card-text);
+  background-color: var(--gh-card-bg);
+  border: 1px solid var(--gh-card-border);
+  border-radius: 12px;
+  box-shadow: var(--gh-card-shadow);
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.dark .gh-repo-card {
+  --gh-card-bg: #161b22;
+  --gh-card-bg-hover: #1c2128;
+  --gh-card-border: #30363d;
+  --gh-card-muted: #8b949e;
+  --gh-card-text: #e6edf3;
+  --gh-card-shadow: 0 1px 2px rgba(1, 4, 9, 0.35);
+  --gh-card-shadow-hover: 0 8px 24px rgba(1, 4, 9, 0.55);
+}
+
+.prose a.gh-repo-card,
+a.gh-repo-card {
+  color: var(--gh-card-text);
+  text-decoration: none;
+}
+
+.prose a.gh-repo-card:hover,
+a.gh-repo-card:hover {
+  color: var(--gh-card-text);
+}
+
+.gh-repo-card:hover {
+  background-color: var(--gh-card-bg-hover);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--gh-card-border));
+  box-shadow: var(--gh-card-shadow-hover);
+}
+
+.gh-repo-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+.gh-repo-card__name {
+  display: block;
+  color: var(--gh-card-text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.gh-repo-card__logo {
+  position: absolute;
+  top: 1.05rem;
+  right: 1.05rem;
+  width: 24px;
+  height: 24px;
+  color: var(--gh-card-muted);
+  fill: currentColor;
+  transition: color 0.18s ease;
+}
+
+.gh-repo-card:hover .gh-repo-card__logo {
+  color: var(--gh-card-text);
+}
+
+.gh-repo-card__desc {
+  display: -webkit-box;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  color: var(--gh-card-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.gh-repo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.95rem;
+  margin-top: 0.85rem;
+  color: var(--gh-card-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.gh-repo-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.gh-repo-card__lang-dot {
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  background-color: var(--gh-lang-color, #8b949e);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(31, 35, 40, 0.12);
+}
+
+.dark .gh-repo-card__lang-dot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.gh-repo-card__meta-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.gh-repo-card__stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.95rem;
+  margin-left: auto;
+}
+
+.gh-repo-card__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .gh-repo-card {
+    margin: 1.25em 0;
+    padding: 0.95rem 2.85rem 0.9rem 0.95rem;
+    border-radius: 10px;
+  }
+
+  .gh-repo-card__logo {
+    top: 0.95rem;
+    right: 0.85rem;
+    width: 22px;
+    height: 22px;
+  }
+
+  .gh-repo-card__desc {
+    font-size: 0.86rem;
+  }
+
+  .gh-repo-card__meta {
+    gap: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .gh-repo-card__stats {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-repo-card,
+  .gh-repo-card__logo {
+    transition: none;
+  }
+}

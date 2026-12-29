@@ -68,7 +68,8 @@ pblog/
 │   ├── posts/                     # 文章详情页面
 │   ├── projects/                  # 项目页面
 │   ├── tags/                      # 标签页面
-│   ├── globals.css                   # 全局样式
+│   ├── styles/                    # 按模块拆分的全局样式
+│   ├── globals.css                # 样式入口（Tailwind + @import）
 │   ├── layout.tsx                  # 根布局
 │   └── page.tsx                    # 首页
 ├── components/                          # React 组件

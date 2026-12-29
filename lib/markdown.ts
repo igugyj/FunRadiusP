@@ -16,6 +16,10 @@ import {
   noteRehypeHandlers,
   remarkInlineNotes,
 } from "./markdown/remark-notes";
+import {
+  extractInlineSpoilers,
+  renderInlineSpoilers,
+} from "./markdown/remark-spoiler";
 
 // 处理时间线语法
 function processTimelineSyntax(markdown: string): string {
@@ -80,9 +84,14 @@ export async function markdownToHtml(
     }
   }
 
+  // 遮罩 `||内容||` 先提取为占位符，最终在 HTML 阶段回填，
+  // 这样表格单元格和原生 HTML 容器内部也能生效
+  const { markdown: markdownWithSpoilerTokens, spoilers } =
+    extractInlineSpoilers(processedMarkdown);
+
   // 行内注释 `^[内容]` 先提取为占位符，避免内容里的行内 Markdown 被提前拆散
   const { markdown: markdownWithNoteTokens, notes } =
-    extractInlineNotes(processedMarkdown);
+    extractInlineNotes(markdownWithSpoilerTokens);
 
   const rehypeOptions = {
     allowDangerousHtml: true,
@@ -118,8 +127,9 @@ export async function markdownToHtml(
         .use(rehypeStringify, { allowDangerousHtml: true });
 
   const result = await processor.process(markdownWithNoteTokens);
+  const html = result.toString();
 
-  return result.toString();
+  return renderInlineSpoilers(html, spoilers);
 }
 
 // 读取特殊页面的 Markdown 文件

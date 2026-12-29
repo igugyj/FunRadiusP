@@ -1,0 +1,35 @@
+/* 音乐播放器样式 */
+.netease-player,
+.local-player {
+  background-color: color-mix(
+    in srgb,
+    rgba(255, 255, 255, 1) calc(var(--component-opacity) * 80%),
+    transparent
+  ) !important;
+  border: 1px solid rgba(255, 105, 180, calc(0.2 * var(--component-opacity))) !important;
+}
+
+.dark .netease-player,
+.dark .local-player {
+  background-color: color-mix(
+    in srgb,
+    rgba(26, 26, 26, 1) calc(var(--component-opacity) * 85%),
+    transparent
+  ) !important;
+  border: 1px solid rgba(255, 133, 194, calc(0.2 * var(--component-opacity))) !important;
+}
+
+.netease-player > div,
+.local-player > div {
+  transition: background-color 0.2s ease;
+}
+
+.netease-player > div:hover,
+.local-player > div:hover {
+  background-color: rgba(255, 105, 180, 0.1) !important;
+}
+
+.dark .netease-player > div:hover,
+.dark .local-player > div:hover {
+  background-color: rgba(255, 133, 194, 0.1) !important;
+}

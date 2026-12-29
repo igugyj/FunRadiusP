@@ -127,7 +127,7 @@ Callout 在 `remark-rehype` 之后由 `lib/markdown/rehype-github-alert.ts` 处�
 > 这是警示信息
 ```
 
-样式位于 `app/globals.css` 的 `.markdown-alert*`，正文继续沿用站点排版，仅容器、标题、图标和间距对齐 GitHub。
+样式位于 `app/styles/markdown.css` 的 `.markdown-alert*`，正文继续沿用站点排版，仅容器、标题、图标和间距对齐 GitHub。
 
 为兼容旧内容，保留以下扩展类型（使用相同 DOM 结构，但配色/图标是项目自定义，不属于 GitHub 官方类型）：
 
@@ -150,7 +150,7 @@ Callout 在 `remark-rehype` 之后由 `lib/markdown/rehype-github-alert.ts` 处�
 - `lib/repo-card/repo-metadata.ts`：URL 规则、GitHub REST API、构建缓存、并发限制与失败降级
 - `lib/repo-card/repo-card-shared.ts`：共享类型、字段格式化、语言颜色表、API 响应清洗
 - `components/features/GithubRepoCardRefresh.tsx`：浏览器端按需刷新（已挂载于 `app/layout.tsx`）
-- `app/globals.css` 的 `.gh-repo-card*`：卡片样式
+- `app/styles/markdown.css` 的 `.gh-repo-card*`：卡片样式
 
 识别规则：
 
@@ -198,8 +198,27 @@ Callout 在 `remark-rehype` 之后由 `lib/markdown/rehype-github-alert.ts` 处�
 ```
 
 - 浮层交互由 `components/ui/NotePopoverLayer.tsx` 统一处理（已挂载于 `app/layout.tsx`），通过 document 事件委托覆盖 `MarkdownContent` 与随笔卡片直接注入的 HTML；点击徽章会阻止冒泡，避免触发随笔卡片跳转。
-- 样式在 `app/globals.css` 的 `.note-anchor` / `.note-badge` / `.note-popover*`。
+- 样式在 `app/styles/components.css` 的 `.note-anchor` / `.note-badge` / `.note-popover*`。
 - 阅读时间、随笔搜索摘要与 RSS 纯文本摘要会剔除注释内容。
+
+### 7. 遮罩文字
+
+正文、文档、随笔以及原生 HTML 容器内部都支持行内遮罩语法：
+
+```markdown
+答案是：||C. 气象卫星||
+
+<div style="text-align:right">||xxxx||</div>
+```
+
+- 渲染为 `<span class="spoiler" tabindex="0">...</span>`，默认黑块遮罩，hover 或点击/键盘聚焦后显示。
+- 使用真正的行内元素和背景遮罩，像普通文本一样受外层 `text-align`、字体、字号、行高和换行控制。
+- 内容支持行内 Markdown（加粗、行内代码、链接等），不支持跨行和嵌套。
+- 代码块、行内代码和 `\|\|` 转义不解析；扫描时跳过 HTML 标签属性、注释及 `style`/`script` 内容。
+- 表格单元格内可直接使用，不会破坏表格结构。
+- 识别与回填位于 `lib/markdown/remark-spoiler.ts`：先提取为私有区占位符，完成 Markdown/HTML 转换后在最终 HTML 文本中替换为遮罩 `span`。已在 `lib/markdown.ts` 的 `markdownToHtml` 接入。
+- 样式在 `app/styles/markdown.css` 的 `.spoiler`。
+- 随笔搜索摘要与 RSS 纯文本摘要会剔除遮罩内容。
 
 ## 使用方法
 

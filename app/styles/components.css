@@ -1,0 +1,615 @@
+/* 自定义样式 */
+.card {
+  @apply rounded-lg shadow-card p-6 hover:shadow-lg transition-shadow duration-300 relative z-20;
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+  border: 1px solid rgba(255, 105, 180, calc(0.1 * var(--component-opacity)));
+}
+
+/* 随笔心情徽章 */
+.moment-mood-badge {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* 行内注释 */
+.note-anchor {
+  display: inline;
+}
+
+.note-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  margin: 0 0.14em;
+  padding: 0 0.34em;
+  border: 1px solid color-mix(in srgb, #ffffff 35%, transparent);
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.14em;
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--primary) 38%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+}
+
+/* 视觉上保持小巧，同时扩大点击热区 */
+.note-badge::after {
+  content: "";
+  position: absolute;
+  inset: -8px -5px;
+}
+
+.note-badge:hover,
+.note-badge[aria-expanded="true"] {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 4px 10px color-mix(in srgb, var(--primary) 48%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.note-badge:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.note-popover {
+  position: fixed;
+  z-index: 1200;
+  width: max-content;
+  min-width: 120px;
+  max-width: min(320px, calc(100vw - 24px));
+  border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+  border-radius: 0.75rem;
+  background-color: var(--background);
+  color: var(--text);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.16),
+    0 2px 8px color-mix(in srgb, var(--primary) 14%, transparent);
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+  pointer-events: auto;
+  text-align: left;
+}
+
+.note-popover[data-placement="bottom"] {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.note-popover[data-ready="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.note-popover::before {
+  content: "";
+  position: absolute;
+  left: var(--note-arrow-left, 50%);
+  z-index: -1;
+  width: 12px;
+  height: 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+  background-color: var(--background);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.note-popover[data-placement="top"]::before {
+  bottom: -7px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.note-popover[data-placement="bottom"]::before {
+  top: -7px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.note-popover__content {
+  max-height: min(280px, calc(100vh - 80px));
+  padding: 0.75rem 0.9rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.note-popover__content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.note-popover__content code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  background-color: var(--secondary);
+  font-size: 0.9em;
+}
+
+.note-popover__content strong {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-badge,
+  .note-popover {
+    transition: none;
+  }
+}
+
+/* 关联文章卡片 */
+.related-post-card {
+  @apply rounded-lg shadow-card overflow-hidden relative z-20 flex transition-all duration-300;
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+  border: 1px solid rgba(255, 105, 180, calc(0.1 * var(--component-opacity)));
+}
+
+.related-post-card:hover {
+  @apply shadow-lg;
+  transform: translateY(-2px);
+}
+
+/* 年份导航卡片 - 更紧凑的样式 */
+.year-nav-card {
+  /* padding: 0px;
+  padding-top:0px; */
+}
+
+.btn {
+  @apply bg-primary text-white px-4 py-2 rounded-lg hover:bg-dark transition-colors duration-300;
+}
+
+/* 代码高亮样式 */
+pre {
+  @apply bg-gray-100 rounded-lg p-4 overflow-x-auto;
+}
+
+code {
+  @apply text-sm;
+}
+
+/* 回到顶部按钮 */
+.back-to-top {
+  @apply fixed bottom-8 right-8 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-dark transition-all duration-300 z-50;
+}
+
+/* 响应式导航 */
+@media (max-width: 768px) {
+  .nav-menu {
+    @apply hidden md:flex;
+  }
+
+  .mobile-menu {
+    @apply fixed inset-0 bg-white z-50 flex flex-col p-4;
+  }
+}
+
+/* 悬浮球卡片 */
+.stamp-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 110px;
+  padding: 20px 24px;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+  background: hsl(var(--hue), var(--sat), 72%);
+  color: hsl(var(--hue), var(--sat), 18%);
+  border: 1px solid hsl(var(--hue), var(--sat), 62%);
+  box-shadow: 0 2px 8px hsla(var(--hue), var(--sat), 50%, 0.15);
+  z-index: 1;
+}
+
+.dark .stamp-card {
+  background: hsl(var(--hue), var(--sat), 26%);
+  color: hsl(var(--hue), var(--sat), 86%);
+  border-color: hsl(var(--hue), var(--sat), 34%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stamp-card:hover {
+  transform: translateY(-4px) rotate(var(--rot, 0deg));
+  box-shadow:
+    0 0 20px hsla(var(--hue), var(--sat), 55%, 0.4),
+    0 0 40px hsla(var(--hue), var(--sat), 55%, 0.15),
+    0 8px 24px hsla(var(--hue), var(--sat), 40%, 0.2);
+}
+
+.dark .stamp-card:hover {
+  box-shadow:
+    0 0 20px hsla(var(--hue), var(--sat), 50%, 0.3),
+    0 0 40px hsla(var(--hue), var(--sat), 50%, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.stamp-card:active {
+  transform: scale(0.97);
+  transition: transform 0.1s;
+}
+
+.entrance {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.archive-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+  border: 1px solid rgba(255, 105, 180, calc(0.1 * var(--component-opacity)));
+}
+
+.archive-item:hover {
+  box-shadow: var(--card-shadow);
+  border-color: rgba(255, 105, 180, 0.3);
+}
+
+/* 标签淡入上移动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 点击涟漪动画 */
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(8);
+    opacity: 0;
+  }
+}
+
+/* 标签 pill 基础样式 — 动态 --hue 由内联 style 注入 */
+.tag-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out;
+  --pill-bg: hsl(var(--hue), var(--sat), 72%);
+  --pill-text: hsl(var(--hue), var(--sat), 18%);
+  --pill-hover-bg: hsl(var(--hue), var(--sat), 62%);
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+}
+
+.tag-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: var(--pill-hover-bg);
+}
+
+.dark .tag-pill {
+  --pill-bg: hsl(var(--hue), var(--sat), 26%);
+  --pill-text: hsl(var(--hue), var(--sat), 86%);
+  --pill-hover-bg: hsl(var(--hue), var(--sat), 34%);
+}
+
+.dark .tag-pill:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+/* 弹跳动画 */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 浮动动画 */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* 标签页卡片浮动 */
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* 友链卡片 */
+.friend-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+  border: 1px solid var(--card-border);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.friend-card:hover {
+  box-shadow: var(--card-shadow);
+  border-color: rgba(255, 105, 180, 0.3);
+}
+
+.friend-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-card,
+  .tag-pill,
+  .entrance,
+  [class*="float-orb"],
+  .friend-card,
+  .friend-details {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 代码块复制按钮样式 */
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--code-copy-border);
+  background-color: var(--background);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0;
+}
+
+pre:hover .copy-button {
+  opacity: 1;
+}
+
+.copy-button:hover {
+  background-color: var(--secondary);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.copy-button .copy-icon {
+  display: block;
+}
+
+.copy-button .check-icon {
+  display: none;
+}
+
+.copy-button.copied .copy-icon {
+  display: none;
+}
+
+.copy-button.copied .check-icon {
+  display: block;
+  color: #4caf50;
+}
+
+.copy-button.copied {
+  border-color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* 时间线样式 */
+.timeline {
+  position: relative;
+  padding: 20px 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: var(--secondary);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 20px 40px;
+  width: 50%;
+  box-sizing: border-box;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+}
+
+.timeline-item:nth-child(even) {
+  left: 50%;
+}
+
+.timeline-icon {
+  position: absolute;
+  top: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-icon {
+  right: -20px;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+  left: -20px;
+}
+
+.timeline-content {
+  background-color: color-mix(
+    in srgb,
+    var(--background) calc(var(--component-opacity) * 100%),
+    transparent
+  );
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+
+.timeline-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.timeline-date {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.timeline-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 60px;
+    padding-right: 20px;
+  }
+
+  .timeline-item:nth-child(even) {
+    left: 0;
+  }
+
+  .timeline-icon {
+    left: 0 !important;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-icon {
+    left: 0 !important;
+  }
+}
+
+/* 主内容区域 */
+main {
+  flex: 1;
+}
+
+/* 页脚 */
+footer {
+  margin-top: auto;
+}
+

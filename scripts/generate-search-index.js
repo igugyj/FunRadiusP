@@ -76,6 +76,7 @@ function getMoments() {
         if (data.draft) return null;
         const snippet = (content || "")
           .replace(/(?<!\\)\^\[(?:\\.|[^\]\\\n])*\]/g, " ")
+          .replace(/(?<!\\)\|\|(?:\\.|[^|\\\n]|\|(?!\|))*\|\|/g, " ")
           .replace(/<[^>]*>/g, "")
           .replace(/\s+/g, " ")
           .slice(0, 100)

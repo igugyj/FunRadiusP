@@ -85,7 +85,16 @@ boxShadow: {
 
 ### 全局样式
 
-在 `app/globals.css` 文件中，我们可以添加自定义工具类：
+`app/globals.css` 仅保留 Tailwind 指令和按顺序的 `@import`，具体样式拆分在 `app/styles/`：
+
+- `base.css`：字体、主题变量、基础样式和背景层
+- `components.css`：卡片、徽章、浮层、导航、标签、友链、时间线和代码复制等组件样式
+- `markdown.css`：正文排版、目录、Alerts、仓库卡片与 `.spoiler`
+- `utilities.css`：自定义 Tailwind 工具类
+- `search.css`：搜索相关样式
+- `media.css`：音乐播放器样式
+
+PostCSS 使用 `postcss-import` 在 Tailwind 之前展开 `@import`，保持原有级联顺序；由于 `postcss-import` 要求 `@import` 位于所有语句之前，`postcss.config.js` 会先临时移出 `@tailwind` 指令，展开导入后再放回顶部，确保最终仍是 Tailwind 在前、模块样式按原顺序在后。自定义工具类添加在 `app/styles/utilities.css`：
 
 ```css
 @tailwind base;
