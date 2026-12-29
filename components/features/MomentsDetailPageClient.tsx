@@ -8,10 +8,12 @@ import { cameFromMomentsList } from "@/lib/navigation-history";
 import GiscusComments from "@/components/features/GiscusComments";
 import SafeImage from "@/components/ui/SafeImage";
 import MarkdownContent from "@/components/ui/MarkdownContent";
+import MomentMoodBadge from "@/components/ui/MomentMoodBadge";
 
 interface MomentDetail {
   id: string;
   time: string;
+  mood?: string;
   content: string;
   photos: string[];
   draft: boolean;
@@ -87,11 +89,14 @@ export default function MomentsDetailPageClient({
       </Link>
 
       <div className="card">
-        <div
-          className="flex items-center text-sm mb-6"
-          style={{ color: "var(--text)", opacity: 0.7 }}
-        >
-          <span>{moment.time}</span>
+        <div className="flex items-center justify-between gap-3 text-sm mb-6">
+          <span
+            className="shrink-0"
+            style={{ color: "var(--text)", opacity: 0.7 }}
+          >
+            {moment.time}
+          </span>
+          {moment.mood && <MomentMoodBadge mood={moment.mood} />}
         </div>
 
         <MarkdownContent html={htmlContent} />

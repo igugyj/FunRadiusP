@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { useLanguage } from "@/lib/i18n";
 import SafeImage from "@/components/ui/SafeImage";
+import MomentMoodBadge from "@/components/ui/MomentMoodBadge";
 
 export interface MomentCardData {
   id: string;
   time: string;
+  mood?: string;
   htmlContent: string;
   photos?: string[];
 }
@@ -58,11 +60,14 @@ export default function MomentCard({ moment }: MomentCardProps) {
       onClick={(event) => handleCardClick(event, moment.id)}
     >
       <Link href={`/moments/${moment.id}`} className="block">
-        <div
-          className="flex items-center text-sm mb-4"
-          style={{ color: "var(--text)", opacity: 0.7 }}
-        >
-          <span>{moment.time}</span>
+        <div className="flex items-center justify-between gap-3 text-sm mb-4">
+          <span
+            className="shrink-0"
+            style={{ color: "var(--text)", opacity: 0.7 }}
+          >
+            {moment.time}
+          </span>
+          {moment.mood && <MomentMoodBadge mood={moment.mood} />}
         </div>
       </Link>
 

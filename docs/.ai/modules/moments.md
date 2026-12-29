@@ -34,6 +34,7 @@ content/moments/
 export interface Moment {
   id: string;
   time: string;
+  mood?: string;
   content: string;
   photos: string[];
   draft: boolean;
@@ -47,6 +48,7 @@ export interface Moment {
 ```markdown
 ---
 time: 2024-01-15T14:30:00Z
+mood: 平静
 draft: false
 photos:
   - photo1.jpg
@@ -62,6 +64,7 @@ photos:
 
 **Frontmatter 字段**:
 - `time`: 发布时间，ISO 8601 格式
+- `mood`: 可选，心情文字；非空时在列表卡片和详情页的时间行右侧以徽章展示
 - `draft`: 是否为草稿（true 的话不显示）
 - `photos`: 图片列表，支持相对路径
 

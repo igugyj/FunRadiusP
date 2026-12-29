@@ -7,9 +7,16 @@ const momentsDirectory = path.join(process.cwd(), "content", "moments");
 export interface Moment {
   id: string;
   time: string;
+  mood?: string;
   content: string;
   photos: string[];
   draft: boolean;
+}
+
+function parseMood(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const mood = value.trim();
+  return mood || undefined;
 }
 
 // 处理图片路径
@@ -63,7 +70,7 @@ export function getMoments(): Moment[] {
   try {
     const filenames = fs.readdirSync(momentsDirectory);
     const moments = filenames
-      .map((filename) => {
+      .map((filename): Moment | null => {
         const filePath = path.join(momentsDirectory, filename, "index.md");
         if (!fs.existsSync(filePath)) return null;
 
@@ -79,6 +86,7 @@ export function getMoments(): Moment[] {
           return {
             id: filename,
             time: data.time || new Date().toISOString(),
+            mood: parseMood(data.mood),
             content: content || "",
             photos,
             draft: data.draft || false,
@@ -114,6 +122,7 @@ export function getMomentById(id: string): Moment | null {
     return {
       id,
       time: data.time || new Date().toISOString(),
+      mood: parseMood(data.mood),
       content: content || "",
       photos,
       draft: data.draft || false,
