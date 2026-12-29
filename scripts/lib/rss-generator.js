@@ -28,6 +28,7 @@ function parseDate(value) {
 
 function toPlainText(markdown) {
   return markdown
+    .replace(/(?<!\\)\^\[(?:\\.|[^\]\\\n])*\]/g, " ")
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")

@@ -74,7 +74,12 @@ function getMoments() {
       try {
         const { data, content } = matter(fs.readFileSync(fp, "utf8"));
         if (data.draft) return null;
-        const snippet = (content || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").slice(0, 100).trim();
+        const snippet = (content || "")
+          .replace(/(?<!\\)\^\[(?:\\.|[^\]\\\n])*\]/g, " ")
+          .replace(/<[^>]*>/g, "")
+          .replace(/\s+/g, " ")
+          .slice(0, 100)
+          .trim();
         return {
           t: "m",
           a: (data.time || id).trim(),

@@ -9,6 +9,7 @@ import AnchorHandler from "../components/ui/AnchorHandler";
 import NavigationTracker from "../components/ui/NavigationTracker";
 import CodeBlockCopy from "../components/ui/CodeBlockCopy";
 import GithubRepoCardRefresh from "../components/features/GithubRepoCardRefresh";
+import NotePopoverLayer from "../components/ui/NotePopoverLayer";
 import StructuredData from "../components/ui/StructuredData";
 import OpacityHandler from "../components/ui/OpacityHandler";
 import MathStyles from "../components/ui/MathStyles";
@@ -71,6 +72,7 @@ export default function RootLayout({
             <NavigationTracker />
             <CodeBlockCopy />
             <GithubRepoCardRefresh />
+            <NotePopoverLayer />
           </ImageViewerProvider>
         </LanguageProvider>
       </body>

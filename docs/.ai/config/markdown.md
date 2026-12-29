@@ -176,6 +176,31 @@ Callout 在 `remark-rehype` 之后由 `lib/markdown/rehype-github-alert.ts` 处�
 
 测试时可临时用 `NEXT_PUBLIC_GITHUB_CARD_LIVE=false` 验证无运行时请求的表现；不要提交用于手工测试的临时页面或内容。
 
+### 6. 行内注释
+
+正文、文档和随笔都支持行内注释语法：
+
+```markdown
+这是正文^[这里是注释内容]。
+```
+
+- 渲染为醒目的 `注` 徽章，注释内容默认隐藏在 `<template>` 中。
+- 桌面端 hover 徽章约 120ms 后浮出；点击徽章固定显示/收起；Esc 或点击外部关闭。
+- 注释内容支持行内 Markdown（加粗、行内代码、链接等），不支持嵌套注释和块级内容。
+- 代码块与行内代码中的 `^[...]` 不解析；字面量使用 `\^[` 转义。
+- 识别与转换位于 `lib/markdown/remark-notes.ts`：先提取为占位符，再在 mdast 中替换为 `note` 节点，由 `remark-rehype` 自定义 handler 输出：
+
+```html
+<span class="note-anchor" data-note-anchor>
+  <button type="button" class="note-badge" data-note-trigger>注</button>
+  <template data-note-content>注释内容</template>
+</span>
+```
+
+- 浮层交互由 `components/ui/NotePopoverLayer.tsx` 统一处理（已挂载于 `app/layout.tsx`），通过 document 事件委托覆盖 `MarkdownContent` 与随笔卡片直接注入的 HTML；点击徽章会阻止冒泡，避免触发随笔卡片跳转。
+- 样式在 `app/globals.css` 的 `.note-anchor` / `.note-badge` / `.note-popover*`。
+- 阅读时间、随笔搜索摘要与 RSS 纯文本摘要会剔除注释内容。
+
 ## 使用方法
 
 ### 1. 处理文章内容

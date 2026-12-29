@@ -11,6 +11,11 @@ import fs from "fs";
 import path from "path";
 import { rehypeGithubAlert } from "./markdown/rehype-github-alert";
 import { rehypeGithubRepoCard } from "./markdown/rehype-github-repo-card";
+import {
+  extractInlineNotes,
+  noteRehypeHandlers,
+  remarkInlineNotes,
+} from "./markdown/remark-notes";
 
 // 处理时间线语法
 function processTimelineSyntax(markdown: string): string {
@@ -75,6 +80,15 @@ export async function markdownToHtml(
     }
   }
 
+  // 行内注释 `^[内容]` 先提取为占位符，避免内容里的行内 Markdown 被提前拆散
+  const { markdown: markdownWithNoteTokens, notes } =
+    extractInlineNotes(processedMarkdown);
+
+  const rehypeOptions = {
+    allowDangerousHtml: true,
+    handlers: noteRehypeHandlers,
+  };
+
   // 根据参数决定是否添加标题id
   // Callout 与仓库卡片都在 Markdown 转成 HAST 之后处理，直接生成真实节点，
   // 不再拼接原始 HTML 字符串。卡片仅处理正文顶层、独占段落的仓库根链接。
@@ -83,7 +97,8 @@ export async function markdownToHtml(
         .use(remarkParse)
         .use(remarkGfm)
         .use(remarkMath)
-        .use(remarkRehype, { allowDangerousHtml: true })
+        .use(remarkInlineNotes, { notes })
+        .use(remarkRehype, rehypeOptions)
         .use(rehypeGithubAlert)
         .use(rehypeGithubRepoCard)
         .use(rehypeHighlight)
@@ -94,14 +109,15 @@ export async function markdownToHtml(
         .use(remarkParse)
         .use(remarkGfm)
         .use(remarkMath)
-        .use(remarkRehype, { allowDangerousHtml: true })
+        .use(remarkInlineNotes, { notes })
+        .use(remarkRehype, rehypeOptions)
         .use(rehypeGithubAlert)
         .use(rehypeGithubRepoCard)
         .use(rehypeHighlight)
         .use(rehypeKatex)
         .use(rehypeStringify, { allowDangerousHtml: true });
 
-  const result = await processor.process(processedMarkdown);
+  const result = await processor.process(markdownWithNoteTokens);
 
   return result.toString();
 }

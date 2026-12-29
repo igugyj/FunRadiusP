@@ -1,5 +1,7 @@
 // 构建期计算文章字数与阅读时间（服务端使用，不进浏览器 bundle）
 
+import { stripInlineNotes } from "./markdown/remark-notes";
+
 // CJK 统一表意文字 + 扩展 A + 平假名/片假名 + 谚文
 const CJK_PATTERN = /[\u3400-\u4dbf\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g;
 
@@ -16,7 +18,7 @@ export interface ReadingStats {
 // 剥离不影响阅读的语法：代码、公式、标签与 markdown 标记
 function stripMarkdown(markdown: string): string {
   return (
-    markdown
+    stripInlineNotes(markdown)
       // 代码围栏（``` 或 ~~~）
       .replace(/^[\t ]*(```|~~~)[^\n]*\n[\s\S]*?^[\t ]*\1[\t ]*$/gm, " ")
       // HTML 标签与注释
