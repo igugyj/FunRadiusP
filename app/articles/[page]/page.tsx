@@ -43,6 +43,7 @@ export default async function ArticlesPage({ params }: ArticlesPageProps) {
       paginatedPosts={formattedPosts}
       currentPage={currentPage}
       totalPages={totalPages}
+      totalPosts={posts.length}
     />
   );
 }

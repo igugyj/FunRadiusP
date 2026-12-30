@@ -1,19 +1,20 @@
 "use client";
 
-import { useLanguage } from "@/lib/i18n";
 import Pagination from "@/components/ui/Pagination";
+import PageTitle from "@/components/ui/PageTitle";
 import MomentCard, { type MomentCardData } from "@/components/features/MomentCard";
 
 interface MomentsClientProps {
   initialMomentsWithHtml: MomentCardData[];
   totalPages: number;
+  totalMoments: number;
 }
 
 export default function MomentsClient({
   initialMomentsWithHtml,
   totalPages,
+  totalMoments,
 }: MomentsClientProps) {
-  const { t } = useLanguage();
   const currentPage = 1;
 
   const isAutoHideEnabled =
@@ -27,12 +28,11 @@ export default function MomentsClient({
           : "max-w-4xl mx-auto px-4 pt-20"
       }
     >
-      <h1
-        className="text-3xl font-bold mb-8"
-        style={{ color: "var(--primary)" }}
-      >
-        {t("momentsPage.title")}
-      </h1>
+      <PageTitle
+        translationKey="momentsPage.title"
+        rightKey="momentsPage.totalCount"
+        rightParams={{ count: totalMoments }}
+      />
 
       <div className="space-y-8">
         {initialMomentsWithHtml.map((moment) =>

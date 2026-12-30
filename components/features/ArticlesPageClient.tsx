@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/lib/i18n";
 import Pagination from "@/components/ui/Pagination";
 import SafeImage from "@/components/ui/SafeImage";
+import PageTitle from "@/components/ui/PageTitle";
 
 interface Post {
   id: string;
@@ -19,23 +19,22 @@ interface ArticlesPageClientProps {
   paginatedPosts: Post[];
   currentPage: number;
   totalPages: number;
+  totalPosts: number;
 }
 
 export default function ArticlesPageClient({
   paginatedPosts,
   currentPage,
   totalPages,
+  totalPosts,
 }: ArticlesPageClientProps) {
-  const { t } = useLanguage();
-
   return (
     <div className="max-w-4xl mx-auto">
-      <h1
-        className="text-3xl font-bold mb-8"
-        style={{ color: "var(--primary)" }}
-      >
-        {t("articlesPage.listTitle")}
-      </h1>
+      <PageTitle
+        translationKey="articlesPage.listTitle"
+        rightKey="articlesPage.totalCount"
+        rightParams={{ count: totalPosts }}
+      />
 
       <div className="space-y-6">
         {paginatedPosts.map((post, i) => {

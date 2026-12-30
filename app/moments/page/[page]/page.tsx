@@ -64,6 +64,7 @@ export default async function MomentsPageWithPagination({
         totalPages={totalPages}
         currentPage={currentPage}
         isAutoHideEnabled={isAutoHideEnabled}
+        totalMoments={moments.length}
       />
     </>
   );

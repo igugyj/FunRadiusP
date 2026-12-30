@@ -23,6 +23,33 @@ const ITEMS_PER_PAGE =
     : DEFAULT_ITEMS_PER_PAGE;
 const REFRESH_TIMEOUT_MS = 10000;
 
+function shuffleFriends(list: Friend[]): Friend[] {
+  const shuffled = [...list];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function getFriendSignature(friend: Friend): string {
+  return JSON.stringify([
+    friend.name,
+    friend.link,
+    friend.description,
+    friend.avatar,
+  ]);
+}
+
+function areFriendListsEqual(a: Friend[], b: Friend[]): boolean {
+  if (a.length !== b.length) return false;
+  const aSignatures = a.map(getFriendSignature).sort();
+  const bSignatures = b.map(getFriendSignature).sort();
+  return aSignatures.every(
+    (signature, index) => signature === bSignatures[index],
+  );
+}
+
 export default function FriendsPageClient({
   initialFriends,
 }: FriendsPageClientProps) {
@@ -30,6 +57,10 @@ export default function FriendsPageClient({
   const [friends, setFriends] = useState<Friend[]>(initialFriends);
   const [currentPage, setCurrentPage] = useState(1);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  useEffect(() => {
+    setFriends((prev) => shuffleFriends(prev));
+  }, []);
 
   useEffect(() => {
     const friendsUrl = process.env.NEXT_PUBLIC_FRIENDS_JSON_URL;
@@ -73,7 +104,11 @@ export default function FriendsPageClient({
           return;
         }
 
-        setFriends(nextFriends);
+        setFriends((prev) =>
+          areFriendListsEqual(prev, nextFriends)
+            ? prev
+            : shuffleFriends(nextFriends),
+        );
         setCurrentPage((page) => {
           const totalPages = Math.max(
             1,
@@ -230,7 +265,7 @@ export default function FriendsPageClient({
             >
               {`{
   "name": "Pfolg",
-  "link": ["https://pg25-lsae.eu.org","https://github.com/igugyj"],
+  "link": ["https://igugyj.github.io","https://github.com/igugyj"],
   "description": "Seeking between the ebb and flow of binary tides.",
   "avatar": "https://avatars.githubusercontent.com/u/237149328"
 }`}

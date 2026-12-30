@@ -136,7 +136,8 @@
   "articlesPage": {
     "title": "All Articles",
     "description": "All blog articles list",
-    "listTitle": "Article List"
+    "listTitle": "Article List",
+    "totalCount": "{count} articles"
   },
   "categoriesPage": {
     "title": "Categories",
@@ -185,6 +186,7 @@
     "title": "Moments",
     "pageTitle": "Moments",
     "description": "Daily moments",
+    "totalCount": "{count} moments",
     "readMore": "Read more...",
     "photoAlt": "Photo {index}",
     "morePhotos": "And {count} more photos...",

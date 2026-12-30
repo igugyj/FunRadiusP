@@ -45,6 +45,7 @@ export default async function MomentsPage() {
       <MomentsClient
         initialMomentsWithHtml={momentsWithHtml}
         totalPages={totalPages}
+        totalMoments={moments.length}
       />
     </>
   );

@@ -136,7 +136,8 @@
   "articlesPage": {
     "title": "すべての記事",
     "description": "ブログ記事一覧",
-    "listTitle": "記事一覧"
+    "listTitle": "記事一覧",
+    "totalCount": "記事 {count} 件"
   },
   "categoriesPage": {
     "title": "カテゴリ",
@@ -185,6 +186,7 @@
     "title": "瞬間",
     "pageTitle": "瞬間",
     "description": "日常の瞬間",
+    "totalCount": "瞬間 {count} 件",
     "readMore": "もっと読む...",
     "photoAlt": "写真 {index}",
     "morePhotos": "あと {count}枚の写真...",

@@ -31,7 +31,11 @@ export default async function ArticlesPage() {
     <>
       <StructuredData type="blog" />
       <div className="max-w-4xl mx-auto">
-        <PageTitle translationKey="articlesPage.title" />
+        <PageTitle
+          translationKey="articlesPage.title"
+          rightKey="articlesPage.totalCount"
+          rightParams={{ count: posts.length }}
+        />
 
         <div className="space-y-6">
           {paginatedPosts.map((post, i) => {

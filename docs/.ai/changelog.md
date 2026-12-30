@@ -4,6 +4,22 @@
 
 ---
 
+## [2026-12-30]
+
+### 主要变更
+
+- **友链随机排序**
+  - `components/features/FriendsPageClient.tsx`：新增 Fisher-Yates 洗牌，页面挂载后随机打乱一次；翻页只切分已打乱的列表，不重复洗牌
+  - 后台刷新友链时先比较内容（忽略顺序），内容相同保留当前随机顺序，内容变化才重新洗牌并沿用页码越界修正
+
+- **文章列表与随笔列表显示总数**
+  - `components/ui/PageTitle.tsx`：新增可选 `rightKey` / `rightParams`，标题行改为左右布局，右侧显示靠右的次要色计数文案
+  - `app/articles/page.tsx`、`app/articles/[page]/page.tsx`、`components/features/ArticlesPageClient.tsx`：传入全量非草稿文章数并显示
+  - `app/moments/page.tsx`、`app/moments/page/[page]/page.tsx`、`components/features/MomentsClient.tsx`、`components/features/MomentsPageWithPaginationClient.tsx`：传入全量非草稿随笔数并显示
+  - 6 个语言文件新增 `articlesPage.totalCount` 与 `momentsPage.totalCount` 文案
+
+---
+
 ## [2026-12-28]
 
 ### 主要变更

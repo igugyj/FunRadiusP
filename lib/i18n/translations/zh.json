@@ -138,7 +138,8 @@
     "articlesPage": {
         "title": "所有文章",
         "description": "所有博客文章列表",
-        "listTitle": "文章列表"
+        "listTitle": "文章列表",
+        "totalCount": "共 {count} 篇文章"
     },
     "categoriesPage": {
         "title": "分类",
@@ -187,6 +188,7 @@
         "title": "随笔",
         "pageTitle": "随笔",
         "description": "记录日常点滴",
+        "totalCount": "共 {count} 条随笔",
         "readMore": "更多...",
         "photoAlt": "照片 {index}",
         "morePhotos": "还有 {count} 张照片...",
