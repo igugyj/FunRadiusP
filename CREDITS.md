@@ -39,6 +39,7 @@ FunRadiusP 基于以下开源项目构建。感谢所有贡献者！
 | [react-icons](https://github.com/react-icons/react-icons)              | MIT          | 图标库             |
 | [rss](https://github.com/dylang/node-rss)                              | MIT          | RSS 生成           |
 | [natural-falling-js](https://github.com/qtqz/natural-falling-effect)   | MIT          | 四季飘落特效       |
+| [lunar-typescript](https://github.com/6tail/lunar-typescript)          | MIT          | 农历节日日期换算   |
 | [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped)      | MIT          | Node.js 类型定义   |
 | [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped)     | MIT          | React 类型定义     |
 | [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT          | React DOM 类型定义 |
