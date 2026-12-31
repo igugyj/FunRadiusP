@@ -33,7 +33,7 @@ ls -la output/
 
 #### 重定向系统
 
-构建时 `prebuild` 自动执行 `scripts/build-all-redirects.js`，生成：
+构建时 `prebuild` 自动执行 `scripts/redirects.js`，生成：
 - **自动重定向**：`/p/{短码}/index.html` → `/posts/{文章文件夹}/`
 - **自定义重定向**：`/{自定义短码}/index.html` → 用户指定目标
 

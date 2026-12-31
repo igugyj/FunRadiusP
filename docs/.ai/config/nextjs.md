@@ -86,14 +86,9 @@ npm start
 
 | 阶段 | 命令 | 说明 |
 |------|------|------|
-| prebuild | `node scripts/build-all-redirects.js` | 生成静态重定向页面 |
-| prebuild | `node scripts/generate-build-env.js` | 生成构建环境变量 |
-| prebuild | `node scripts/generate-search-index.js` | 生成搜索索引 |
+| prebuild | `node scripts/pipeline.js prebuild` | 先生成构建环境变量，再并行生成节日日期表、重定向页面、搜索索引、友链快照 |
 | build | `next build` | Next.js 构建 |
-| postbuild | `node scripts/copy-assets.js` | 复制静态资源 |
-| postbuild | `node scripts/generate-rss.js` | 生成 RSS feed |
-| postbuild | `node scripts/generate-sitemap.js` | 生成 sitemap |
-| postbuild | `node scripts/generate-verification.js` | 生成验证文件 |
+| postbuild | `node scripts/pipeline.js postbuild` | 并行复制静态资源，生成 RSS、sitemap、验证文件 |
 
 ### 构建输出
 

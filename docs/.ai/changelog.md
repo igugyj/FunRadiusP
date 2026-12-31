@@ -4,6 +4,18 @@
 
 ---
 
+## [2027-01-01]
+
+### 主要变更
+
+- **构建脚本精简**
+  - 新增 `scripts/pipeline.js`：统一编排 `predev` / `prebuild` / `postbuild` / `postsubmit` / `submit`，独立任务并行执行，`package.json` 脚本改为调用该入口
+  - 4 个重定向脚本（`build-all-redirects.js`、`build-auto-redirects.js`、`build-custom-redirects.js`、`generate-html-redirect.js`）合并为 `scripts/redirects.js`
+  - `generate-rss.js` 与 `generate-rss-dev.js` 合并进 `scripts/lib/rss-generator.js` 的 CLI（`--out public|output`）
+  - 同步更新 `AGENTS.md` 与 `docs/.ai/` 中的脚本说明
+
+---
+
 ## [2026-12-30]
 
 ### 主要变更

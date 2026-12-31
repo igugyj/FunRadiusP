@@ -140,14 +140,17 @@
 | `content/docs/`       | 文档内容      |
 | `content/demos/`      | Demo 内容      |
 | `content/spec/`       | 特殊页面内容  |
-| `scripts/build-all-redirects.js` | 重定向构建整合脚本 |
-| `scripts/generate-html-redirect.js` | 重定向页面生成核心模块 |
-| `scripts/build-auto-redirects.js` | 自动重定向构建脚本 |
-| `scripts/build-custom-redirects.js` | 自定义重定向构建脚本 |
-| `scripts/copy-post-images.js` | 生产环境复制图片脚本 |
-| `scripts/copy-post-images-dev.js` | 开发环境复制图片脚本 |
-| `scripts/copy-demos.js` | 生产环境复制 demo 脚本 |
-| `scripts/copy-demos-dev.js` | 开发环境复制 demo 脚本 |
+| `scripts/pipeline.js` | 统一构建流程入口（predev / prebuild / postbuild / postsubmit / submit） |
+| `scripts/redirects.js` | 自动/自定义重定向生成与冲突检测 |
+| `scripts/generate-festival-dates.js` | 构建时生成节日生效日期表 |
+| `scripts/generate-build-env.js` | 生成构建环境变量 |
+| `scripts/generate-search-index.js` | 生成搜索索引 |
+| `scripts/generate-friends.js` | 拉取友链快照 |
+| `scripts/copy-assets.js` | 复制内容资源到 public/output |
+| `scripts/lib/rss-generator.js` | RSS 生成模块与 CLI（`--out public\|output`） |
+| `scripts/generate-sitemap.js` | 生成 sitemap |
+| `scripts/generate-verification.js` | 生成 robots.txt 与站点验证文件 |
+| `scripts/submit-indexnow.js` | 提交 URL 到 IndexNow / Bing |
 | `scripts/serve-static.js` | 静态网站预览服务器 |
 | `scripts/umami/worker.js` | Cloudflare Worker：Umami 查询代理 + 上报转发（部署后填 `NEXT_PUBLIC_UMAMI_PROXY_URL`，含 Origin 白名单与本地示例数据模式） |
 | `redirect-config.json` | 重定向系统配置 |

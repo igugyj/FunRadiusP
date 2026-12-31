@@ -339,4 +339,23 @@ function generateRSSFeeds({ outputDirectory, projectRoot = process.cwd() }) {
   }
 }
 
+if (require.main === module) {
+  require("dotenv").config({ path: ".env.local" });
+  require("dotenv").config();
+
+  const args = process.argv.slice(2);
+  const outIndex = args.indexOf("--out");
+  const target = outIndex >= 0 ? args[outIndex + 1] : "output";
+  if (target !== "public" && target !== "output") {
+    console.error(
+      "Usage: node scripts/lib/rss-generator.js [--out public|output]",
+    );
+    process.exit(1);
+  }
+
+  generateRSSFeeds({
+    outputDirectory: path.join(process.cwd(), target),
+  });
+}
+
 module.exports = { generateRSSFeeds };

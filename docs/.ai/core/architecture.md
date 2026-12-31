@@ -160,21 +160,19 @@ app/posts/[slug]/page.tsx
 ```
 content/posts/[id]/index.md
     ↓
-scripts/build-auto-redirects.js (SHA-256 → Base62 短码)
+scripts/redirects.js (buildAutoRedirects: SHA-256 → Base62 短码)
     ↓
-scripts/generate-html-redirect.js (生成 <meta refresh> 页面)
+scripts/redirects.js (createRedirectPage: 生成 <meta refresh> 页面)
     ↓
-output/p/{短码}/index.html → /posts/{文章文件夹}/
+public/p/{短码}/index.html → /posts/{文章文件夹}/
 
 redirect-custom.json (自定义映射)
     ↓
-scripts/build-custom-redirects.js
-    ↓
-scripts/generate-html-redirect.js
+scripts/redirects.js (buildCustomRedirects)
     ↓
 public/{短码}/index.html → 用户指定目标
 
-scripts/build-all-redirects.js (整合 + 冲突检测)
+scripts/redirects.js (buildAllRedirects: 整合 + 冲突检测)
     ↓
 .redirects/redirect-map.json (合并映射表)
 ```

@@ -34,7 +34,7 @@ Client-side only (React Context + localStorage + JSON translations in `lib/i18n/
 
 ## Build Pipeline
 
-`next build` → `postbuild`: `copy-assets.js` → `generate-rss.js` → `generate-sitemap.js`. The sitemap only includes `posts/`, `docs/`, `spec/` content (excludes demos, moments).
+Scripts are orchestrated by `scripts/pipeline.js` (`predev` / `prebuild` / `postbuild` / `postsubmit` / `submit`). `postbuild` runs `copy-assets.js`, `lib/rss-generator.js --out output`, `generate-sitemap.js`, and `generate-verification.js` in parallel. The sitemap only includes `posts/`, `docs/`, `spec/` content (excludes demos, moments).
 
 ## IndexNow
 
