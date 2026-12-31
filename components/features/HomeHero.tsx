@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import VisitorGreeting from "../widgets/VisitorGreeting";
 import ChinaAccessNotice from "./ChinaAccessNotice";
 import { useLanguage } from "@/lib/i18n";
+import { getActiveFestival } from "@/lib/festivals";
 
 // 拉丁文字按词拆分避免单词中间换行，中日文逐字拆分，标点跟随前一个词
 const GREETING_UNIT_PATTERN =
@@ -38,79 +39,41 @@ function tokenizeGreeting(text: string): { text: string; start: number }[] {
 export default function HomeHero() {
   const { t, language } = useLanguage();
 
-  const getTimeGreeting = useCallback(() => {
-    const hour = new Date().getHours();
-    if (hour < 6) return t("home.greetingNight");
-    if (hour < 12) return t("home.greetingMorning");
-    if (hour < 18) return t("home.greetingAfternoon");
-    return t("home.greetingEvening");
-  }, [t]);
-
-  const getGreeting = useCallback(
-    (festivalId: string | null) => {
+  // 普通问候与节日彩蛋在同一次计算里完成，避免先显示普通问候再切换
+  const resolveGreeting = useCallback(
+    (now: Date = new Date()) => {
+      const festivalId = getActiveFestival(now);
       if (festivalId) {
         const key = `home.festivals.${festivalId}`;
         const festivalText = t(key);
         if (festivalText && festivalText !== key) return festivalText;
       }
-      return getTimeGreeting();
+
+      const hour = now.getHours();
+      if (hour < 6) return t("home.greetingNight");
+      if (hour < 12) return t("home.greetingMorning");
+      if (hour < 18) return t("home.greetingAfternoon");
+      return t("home.greetingEvening");
     },
-    [t, getTimeGreeting],
+    [t],
   );
 
-  const [festivalId, setFestivalId] = useState<string | null>(null);
-  const [greeting, setGreeting] = useState(() => getTimeGreeting());
+  const [greeting, setGreeting] = useState(() => resolveGreeting());
   const [animatedChars, setAnimatedChars] = useState<Set<number>>(new Set());
   const animationRef = useRef<number | null>(null);
 
-  // 检测当前日期是否处于节日窗口内，并在本地零点后重新检测
   useEffect(() => {
-    let cancelled = false;
-    let timer: number | undefined;
-
-    const checkFestival = async () => {
-      const { getActiveFestival } = await import("@/lib/festivals");
-      if (cancelled) return;
-      setFestivalId(getActiveFestival());
-    };
-
-    const scheduleNextCheck = () => {
-      const now = new Date();
-      const nextMidnight = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() + 1,
-        0,
-        0,
-        5,
-      );
-      timer = window.setTimeout(async () => {
-        await checkFestival();
-        if (!cancelled) scheduleNextCheck();
-      }, nextMidnight.getTime() - now.getTime());
-    };
-
-    checkFestival();
-    scheduleNextCheck();
-
-    return () => {
-      cancelled = true;
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
-  }, []);
-
-  useEffect(() => {
-    setGreeting(getGreeting(festivalId));
+    setGreeting(resolveGreeting());
     setAnimatedChars(new Set());
-  }, [language, t, festivalId, getGreeting]);
+  }, [language, resolveGreeting]);
 
+  // 每分钟检查一次，覆盖整点时段切换和零点节日切换
   useEffect(() => {
-    const interval = setInterval(() => {
-      setGreeting(getGreeting(festivalId));
-      setAnimatedChars(new Set());
-    }, 3600000);
+    const interval = window.setInterval(() => {
+      setGreeting(resolveGreeting());
+    }, 60000);
     return () => clearInterval(interval);
-  }, [festivalId, getGreeting]);
+  }, [resolveGreeting]);
 
   useEffect(() => {
     const startAnimation = () => {

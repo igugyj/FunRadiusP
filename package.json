@@ -3,8 +3,9 @@
   "version": "2026.12.28",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/build-all-redirects.js && node scripts/generate-build-env.js && node scripts/generate-search-index.js && node scripts/generate-friends.js",
-    "predev": "node scripts/build-all-redirects.js && node scripts/generate-build-env.js && node scripts/generate-search-index.js && node scripts/generate-friends.js --dev && node scripts/copy-assets.js --dev && node scripts/generate-rss-dev.js",
+    "prebuild": "node scripts/generate-festival-dates.js && node scripts/build-all-redirects.js && node scripts/generate-build-env.js && node scripts/generate-search-index.js && node scripts/generate-friends.js",
+    "predev": "node scripts/generate-festival-dates.js && node scripts/build-all-redirects.js && node scripts/generate-build-env.js && node scripts/generate-search-index.js && node scripts/generate-friends.js --dev && node scripts/copy-assets.js --dev && node scripts/generate-rss-dev.js",
+    "festivals:generate": "node scripts/generate-festival-dates.js",
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node scripts/copy-assets.js && node scripts/generate-rss.js && node scripts/generate-sitemap.js && node scripts/generate-verification.js",
