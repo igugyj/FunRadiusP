@@ -19,7 +19,7 @@ components/
 ├── features/                # 业务功能组件（带 Client 后缀）
 │   ├── ArchiveClient.tsx
 │   ├── GitHubCard.tsx # GitHub 卡片组件
-│   ├── ArchiveYearPageClient.tsx
+│   ├── ArchivePageView.tsx
 │   ├── ArticlesPageClient.tsx
 │   ├── CategoriesClient.tsx
 │   ├── CategoryPageClient.tsx
@@ -176,13 +176,13 @@ export default function BackToTop() {
 
 **路径**: `components/features/ArchiveClient.tsx
 
-**功能**: 文章归档页面的客户端组件
+**功能**: 归档页面的客户端组件，支持文章/动态 Tab 切换、年份侧栏和月份分组
 
-#### ArchiveYearPageClient 组件
+#### ArchivePageView 组件
 
-**路径**: `components/features/ArchiveYearPageClient.tsx
+**路径**: `components/features/ArchivePageView.tsx`
 
-**功能**: 按年份归档页面的客户端组件
+**功能**: 归档页面服务端入口，读取 `lib/archive.ts` 并传入默认年份与分组数据
 
 #### CategoriesClient 组件
 

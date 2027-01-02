@@ -7,6 +7,7 @@ require("dotenv").config();
 
 const outputDir = path.join(process.cwd(), "output");
 const postsDir = path.join(process.cwd(), "content", "posts");
+const momentsDir = path.join(process.cwd(), "content", "moments");
 const docsDir = path.join(process.cwd(), "content", "docs");
 
 function normalizeUrl(url) {
@@ -37,6 +38,23 @@ function getPosts() {
     })
     .filter(Boolean)
     .filter((p) => !p.draft);
+}
+
+function getMoments() {
+  if (!fs.existsSync(momentsDir)) return [];
+  return fs.readdirSync(momentsDir)
+    .map((id) => {
+      const fp = path.join(momentsDir, id, "index.md");
+      if (!fs.existsSync(fp)) return null;
+      try {
+        const { data } = matter(fs.readFileSync(fp, "utf8"));
+        return { id, time: data.time, draft: data.draft };
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean)
+    .filter((m) => !m.draft);
 }
 
 function getDocData() {
@@ -73,7 +91,8 @@ function generateSitemap() {
 
   const staticPages = [
     "/about", "/information", "/journey",
-    "/articles", "/archive", "/categories", "/tags", "/docs", "/friends",
+    "/articles", "/archive/articles", "/archive/moments",
+    "/categories", "/tags", "/docs", "/friends",
   ];
   for (const p of staticPages) {
     urls.push({ loc: url(p), priority: 0.8, changefreq: "weekly" });
@@ -116,7 +135,15 @@ function generateSitemap() {
     try { return new Date(p.published).getFullYear().toString(); } catch { return null; }
   }).filter(Boolean));
   for (const y of years) {
-    urls.push({ loc: url(`/archive/${y}`), priority: 0.5, changefreq: "yearly" });
+    urls.push({ loc: url(`/archive/articles/${y}`), priority: 0.5, changefreq: "yearly" });
+  }
+
+  const moments = getMoments();
+  const momentYears = Array.from(new Set(moments.map((m) => {
+    try { return new Date(m.time).getFullYear().toString(); } catch { return null; }
+  }).filter(Boolean))).sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
+  for (const y of momentYears) {
+    urls.push({ loc: url(`/archive/moments/${y}`), priority: 0.5, changefreq: "yearly" });
   }
 
   const pageSize = 5;

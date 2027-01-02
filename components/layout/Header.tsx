@@ -104,6 +104,9 @@ export default function Header() {
     if (href === "/moments") {
       return pathname.startsWith("/moments");
     }
+    if (href === "/archive/articles") {
+      return pathname.startsWith("/archive");
+    }
     return pathname.startsWith(href);
   };
 
@@ -223,7 +226,7 @@ export default function Header() {
     { href: "/friends", label: t("navigation.friends") },
     { href: "/docs", label: t("navigation.docs") },
     { href: "/moments", label: t("navigation.moments") },
-    { href: "/archive", label: t("navigation.archive") },
+    { href: "/archive/articles", label: t("navigation.archive") },
     { href: "/categories", label: t("navigation.categories") },
     { href: "/tags", label: t("navigation.tags") },
     { href: "/journey", label: t("navigation.journey") },

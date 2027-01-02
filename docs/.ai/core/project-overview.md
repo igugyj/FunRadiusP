@@ -57,7 +57,7 @@ FunRadiusP - 基于 Next.js 的静态博客系统
 pblog/
 ├── app/                                    # Next.js App Router 页面
 │   ├── about/                             # 关于页面
-│   ├── archive/                           # 文章归档页面
+│   ├── archive/                           # 文章/动态归档页面（按年份、月份）
 │   ├── articles/                        # 文章列表页面
 │   ├── categories/                      # 分类页面
 │   ├── demos/                        # Demo 列表页面
@@ -89,6 +89,7 @@ pblog/
 │   ├── markdown.ts            # Markdown 处理函数
 │   ├── posts.ts              # 文章数据获取
 │   ├── moments.ts            # 随笔数据获取
+│   ├── archive.ts            # 文章/动态归档（年→月分组、摘要）
 │   ├── docs.ts                # 文档数据获取
 │   ├── demos.ts               # Demo 数据获取
 │   └── utils.ts              # 通用工具函数
@@ -108,7 +109,7 @@ pblog/
 
 - 支持 Markdown 格式文章
 - 文章分类和标签
-- 文章归档（按年份）
+- 文章/动态归档（按年份、月份，支持 Tab 切换）
 - 文章详情页和列表页
 - 支持多种 Callout 类型
 - 支持音乐播放器配置

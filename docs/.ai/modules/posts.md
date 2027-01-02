@@ -271,14 +271,14 @@ player:
 
 ### 归档页面
 
-**路径**: `app/archive/page.tsx`
+**路径**: `app/archive/articles/page.tsx`、`app/archive/articles/[year]/page.tsx`、`app/archive/moments/page.tsx`、`app/archive/moments/[year]/page.tsx`
 
-**功能**: 按年份显示文章归档
+**功能**: 按年份和月份显示文章/动态归档，顶部 Tab 可切换文章与动态
 
 **关键逻辑**:
-- 使用 `getPosts()` 获取所有文章
-- 按年份分组
-- 使用 `searchParams` 获取选中的年份
+- 使用 `lib/archive.ts` 的 `getPostsArchive()` / `getMomentsArchive()` 生成年份 → 月份分组
+- 侧边栏年份导航，页面只展示所选年份内容
+- `[year]` 通过 `generateStaticParams()` 静态生成所有存在的年份
 
 ## Markdown 处理
 

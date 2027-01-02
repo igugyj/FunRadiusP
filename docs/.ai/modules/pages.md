@@ -18,7 +18,7 @@ app/
 ├── layout.tsx        # 根布局组件
 ├── page.tsx          # 首页
 ├── about/            # 关于页面
-├── archive/          # 归档页面
+├── archive/          # 归档页面（articles / moments 按年份、月份）
 ├── articles/         # 文章列表页面
 ├── categories/       # 分类页面
 ├── demos/            # Demo 页面
@@ -122,7 +122,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
 **示例页面**:
 - 文章列表页 (`app/articles/page.tsx`)
-- 归档页面 (`app/archive/page.tsx`)
+- 归档页面 (`app/archive/articles/page.tsx`、`app/archive/moments/page.tsx`)
 
 **实现示例**:
 
@@ -296,7 +296,7 @@ export default function Header() {
                 <Link href="/tags" className="hover:text-primary">标签</Link>
               </li>
               <li>
-                <Link href="/archive" className="hover:text-primary">归档</Link>
+                <Link href="/archive/articles" className="hover:text-primary">归档</Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-primary">关于</Link>

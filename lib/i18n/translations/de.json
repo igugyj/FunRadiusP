@@ -151,7 +151,20 @@
     "title": "Artikel nach Jahr archiviert",
     "yearNav": "Jahr",
     "yearPosts": "{year} Artikel",
-    "yearWithCount": "{year} ({count})"
+    "yearWithCount": "{year} ({count})",
+    "tabArticles": "Artikel",
+    "tabMoments": "Momente",
+    "yearArticles": "{year} Artikel",
+    "yearMoments": "{year} Momente",
+    "monthWithCount": "{month} ({count})",
+    "photoCount": "{count} Fotos",
+    "emptyArticles": "Keine Artikel in diesem Jahr",
+    "emptyMoments": "Keine Momente in diesem Jahr",
+    "noArchives": "Noch kein Archiv",
+    "articlesTitle": "Artikelarchiv",
+    "momentsTitle": "Momente-Archiv",
+    "articlesDescription": "Nach Jahr und Monat archivierte Artikel",
+    "momentsDescription": "Nach Jahr und Monat archivierte Momente"
   },
   "articlesPage": {
     "title": "Alle Artikel",

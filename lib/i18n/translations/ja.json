@@ -151,7 +151,20 @@
     "title": "年別アーカイブ記事",
     "yearNav": "年",
     "yearPosts": "{year}年の記事",
-    "yearWithCount": "{year}年 ({count}件)"
+    "yearWithCount": "{year}年 ({count}件)",
+    "tabArticles": "記事",
+    "tabMoments": "モーメント",
+    "yearArticles": "{year}年の記事",
+    "yearMoments": "{year}年のモーメント",
+    "monthWithCount": "{month} ({count})",
+    "photoCount": "写真 {count} 枚",
+    "emptyArticles": "この年の記事はありません",
+    "emptyMoments": "この年のモーメントはありません",
+    "noArchives": "アーカイブはまだありません",
+    "articlesTitle": "記事アーカイブ",
+    "momentsTitle": "モーメントアーカイブ",
+    "articlesDescription": "年と月別にアーカイブされた記事",
+    "momentsDescription": "年と月別にアーカイブされたモーメント"
   },
   "articlesPage": {
     "title": "すべての記事",

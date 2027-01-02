@@ -98,10 +98,34 @@ export function generatePageMetadata(options: PageMetadataOptions): Metadata {
 }
 
 // Helper functions for common dynamic pages
-export function getArchiveYearMetadata(year: string): Metadata {
-  const title = formatTranslation("archive.year", { year });
-  const description = formatTranslation("archivePage.yearPosts", { year });
-  return buildMetadata(`/archive/${year}`, title, description);
+export function getArchivePageMetadata(type: "articles" | "moments"): Metadata {
+  const isArticles = type === "articles";
+  const title = formatTranslation(
+    isArticles ? "archivePage.articlesTitle" : "archivePage.momentsTitle",
+  );
+  const description = formatTranslation(
+    isArticles
+      ? "archivePage.articlesDescription"
+      : "archivePage.momentsDescription",
+  );
+  return buildMetadata(`/archive/${type}`, title, description);
+}
+
+export function getArchiveYearPageMetadata(
+  type: "articles" | "moments",
+  year: string,
+): Metadata {
+  const isArticles = type === "articles";
+  const title = formatTranslation(
+    isArticles ? "archivePage.yearArticles" : "archivePage.yearMoments",
+    { year },
+  );
+  const description = formatTranslation(
+    isArticles
+      ? "archivePage.articlesDescription"
+      : "archivePage.momentsDescription",
+  );
+  return buildMetadata(`/archive/${type}/${year}`, title, description);
 }
 
 export function getArticlesPageMetadata(page: string): Metadata {

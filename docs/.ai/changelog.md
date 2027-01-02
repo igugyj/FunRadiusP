@@ -4,6 +4,21 @@
 
 ---
 
+## [2027-01-02]
+
+### 主要变更
+
+- **归档模块支持动态归档与按月分组**
+  - 新增 `lib/archive.ts`：对文章（`lib/posts.ts`）与动态（`lib/moments.ts`）按年份 → 月份分组，生成动态纯文本摘要与图片数
+  - 路由调整：移除 `/archive`、`/archive/[year]`，新增 `/archive/articles`、`/archive/articles/[year]`、`/archive/moments`、`/archive/moments/[year]`
+  - `components/features/ArchiveClient.tsx`：顶部文章/动态 Tab 切换，侧边栏年份导航，内容区按月份分组展示，动态条目显示时间、摘要与图片数
+  - 新增 `components/features/ArchivePageView.tsx` 统一服务端入口，默认展示今年（无内容时回退最新年份）
+  - 6 个语言文件新增归档 Tab、月份标题、空状态等文案；`lib/i18n/metadata.ts` 增加新归档路由的元数据
+  - `components/layout/Header.tsx` 归档入口改为 `/archive/articles`
+  - `scripts/generate-sitemap.js` 新增文章/动态归档及年份页面，更新相关文档
+
+---
+
 ## [2027-01-01]
 
 ### 主要变更

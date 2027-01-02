@@ -151,7 +151,20 @@
     "title": "Articles archived by year",
     "yearNav": "Year",
     "yearPosts": "{year} Articles",
-    "yearWithCount": "{year} ({count})"
+    "yearWithCount": "{year} ({count})",
+    "tabArticles": "Articles",
+    "tabMoments": "Moments",
+    "yearArticles": "{year} Articles",
+    "yearMoments": "{year} Moments",
+    "monthWithCount": "{month} ({count})",
+    "photoCount": "{count} photos",
+    "emptyArticles": "No articles in this year",
+    "emptyMoments": "No moments in this year",
+    "noArchives": "No archive yet",
+    "articlesTitle": "Articles Archive",
+    "momentsTitle": "Moments Archive",
+    "articlesDescription": "Articles archived by year and month",
+    "momentsDescription": "Moments archived by year and month"
   },
   "articlesPage": {
     "title": "All Articles",

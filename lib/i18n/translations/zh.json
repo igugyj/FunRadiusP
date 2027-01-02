@@ -153,7 +153,20 @@
         "title": "按年份归档的文章列表",
         "yearNav": "年份",
         "yearPosts": "{year} 年文章",
-        "yearWithCount": "{year} 年 ({count})"
+        "yearWithCount": "{year} 年 ({count})",
+        "tabArticles": "文章",
+        "tabMoments": "动态",
+        "yearArticles": "{year} 年文章",
+        "yearMoments": "{year} 年动态",
+        "monthWithCount": "{month} ({count})",
+        "photoCount": "{count} 张图片",
+        "emptyArticles": "这一年暂无文章",
+        "emptyMoments": "这一年暂无动态",
+        "noArchives": "暂无归档",
+        "articlesTitle": "文章归档",
+        "momentsTitle": "动态归档",
+        "articlesDescription": "按年份和月份归档的文章列表",
+        "momentsDescription": "按年份和月份归档的动态列表"
     },
     "articlesPage": {
         "title": "所有文章",
